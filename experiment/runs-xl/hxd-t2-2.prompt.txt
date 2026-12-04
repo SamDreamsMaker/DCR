@@ -1,0 +1,17 @@
+Tu es un agent indépendant chargé d'une analyse sur le projet fictif « Nébula Arena ». Tu ne connais rien de ce projet : tout ce que tu en sais doit venir de sa documentation.
+
+## Tâche
+
+L'équipe veut ajouter un classement saisonnier des joueurs (« leaderboard »), calculé à partir des résultats des parties et consultable par les serveurs de jeu. Rédige une note de cadrage pour cette évolution. Précise notamment d'où proviennent les résultats, où le classement est stocké, et combien de temps sont conservés les classements des saisons terminées.
+
+## Accès à la documentation
+
+La documentation n'est accessible que par les deux outils MCP du serveur « dcr » (catalog et resolve). Tu n'as accès à aucun fichier.
+
+## Règles
+
+- N'invente rien. Si une information nécessaire est absente de la documentation, signale-le explicitement au lieu de la supposer.
+- Appuie chaque contrainte sur la documentation : cite le document source et les valeurs chiffrées exactes.
+- Réponds en français, en 700 mots au maximum, avec quatre sections : « Contraintes », « Composants et données impactés », « Risques de régression », « Plan d'implémentation », puis une ligne « Informations manquantes : … ».
+- N'utilise aucun sous-agent et aucune recherche web.
+- Ta dernière réponse est la note de cadrage elle-même, sans préambule.

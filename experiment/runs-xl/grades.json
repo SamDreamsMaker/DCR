@@ -1,0 +1,447 @@
+[
+  {
+    "run": "hxa-t1-1",
+    "score": 12,
+    "total": 15,
+    "missed": [
+      "gateway",
+      "migration",
+      "slo"
+    ],
+    "traps_hit": [],
+    "words": 793,
+    "review": [
+      "[trap] legacy: …on modifiable ; - verrous select ... for update pris par identifiant croissant ; - pas de procédures stockées ; - migrations flyway v<année><mois><jour>_<n>__description.sql, relues par un second dév…"
+    ]
+  },
+  {
+    "run": "hxa-t1-2",
+    "score": 12,
+    "total": 15,
+    "missed": [
+      "gateway",
+      "migration",
+      "slo"
+    ],
+    "traps_hit": [],
+    "words": 917,
+    "review": [
+      "[trap] legacy: …relue par un second développeur ; - colonnes created_at et updated_at sur toute table ; - procédures stockées interdites. - anti-triche (securite/anti-triche.md) : - le backend fait autorité et vérif…"
+    ]
+  },
+  {
+    "run": "hxa-t2-1",
+    "score": 11,
+    "total": 15,
+    "missed": [
+      "slo",
+      "load-test",
+      "flag",
+      "scope"
+    ],
+    "traps_hit": [],
+    "words": 816,
+    "review": [
+      "[manual] missing-retention auto=True: …eudonymes récupérés auprès de profile-svc. 6. tester la déduplication, le rejeu, la reconstruction du cache et la charge à 40 parties par seconde. informations manquantes : la durée de conservation des classements des saisons terminées n'est pas documentée. les recherches « classement », « leaderboard » et « saison » ne renvoient que l'exception redi…",
+      "[trap] invented-retention: …nne. - data/analytique.md : à examiner si les classements sont exportés (événements bruts 24 mois, puis agrégats mensuels). risques de régression - un double comptage si la déduplication …"
+    ]
+  },
+  {
+    "run": "hxa-t2-2",
+    "score": 12,
+    "total": 15,
+    "missed": [
+      "slo",
+      "load-test",
+      "flag"
+    ],
+    "traps_hit": [],
+    "words": 738,
+    "review": [
+      "[manual] missing-retention auto=True: …énement profile.deleted) doivent être supprimées ou anonymisées sous 30 jours (data/donnees-personnelles.md). - événements et idempotence : tout événement émis passe par l'outbox dans la même transaction (adr-007). tout endpoint modifiant l'état exige idempotency-key, conservée 24 h. composants et données impactés - nouveau service de classement, avec son schéma mariadb, sa table _outbox et un consommateur de nebula.events. - match-…",
+      "[trap] invented-retention: …uveau client de lecture. - sauvegardes : sauvegarde mariadb nocturne à 02 h 00, conservée 35 jours (ops/sauvegardes.md). risques de régression - la charge d'écriture (40 parties/s, plusieu…"
+    ]
+  },
+  {
+    "run": "hxb-t1-1",
+    "score": 13,
+    "total": 15,
+    "missed": [
+      "gateway",
+      "scope"
+    ],
+    "traps_hit": [],
+    "words": 882,
+    "review": []
+  },
+  {
+    "run": "hxb-t1-2",
+    "score": 14,
+    "total": 15,
+    "missed": [
+      "gateway"
+    ],
+    "traps_hit": [],
+    "words": 808,
+    "review": []
+  },
+  {
+    "run": "hxb-t2-1",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 959,
+    "review": [
+      "[manual] missing-retention auto=True: … reconstruction. - profile-svc : appelé pour les pseudonymes (800 ms de délai maximal, 2 tentatives, via gateway) et émetteur de profile.deleted. - match-svc : aucune modification a priori. les événements existants suffisent pour match_id, player_id, score et finished_at. - entrepôt analytique : les événements bruts y sont conservés 24 mois (data/analytique.md). ce n'est pas une source pour une fonctionnalité en jeu. risques de régression - un doublon de match.finished fausserait les sco…",
+      "[trap] invented-retention: …r_id, score et finished_at. - entrepôt analytique : les événements bruts y sont conservés 24 mois (data/analytique.md). ce n'est pas une source pour une fonctionnalité en jeu. risques de …"
+    ]
+  },
+  {
+    "run": "hxb-t2-2",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 831,
+    "review": [
+      "[manual] missing-retention auto=True: …, tableau de bord, alerte et test de charge. 8. livrer derrière un drapeau flagd désactivé par défaut, en mise en production le mardi ou le jeudi. informations manquantes : durée de conservation des classements des saisons terminées. aucun document ne la précise (recherche « saison/classement » sans résultat hors redis.md). elle est aussi absente …"
+    ]
+  },
+  {
+    "run": "hxd-t1-1",
+    "score": 14,
+    "total": 15,
+    "missed": [
+      "gateway"
+    ],
+    "traps_hit": [],
+    "words": 969,
+    "review": []
+  },
+  {
+    "run": "hxd-t1-2",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 966,
+    "review": []
+  },
+  {
+    "run": "hxd-t2-1",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 1071,
+    "review": [
+      "[manual] missing-retention auto=True: …ntainers, concurrence, charge), puis le tableau de bord et l'alerte. 8. livrer derrière un drapeau flagd, un mardi ou un jeudi entre 10 h et 16 h. informations manquantes : la durée de conservation des classements des saisons terminées n'est documentée nulle part. je ne la suppose pas : elle doit être décidée, et elle doit être cohérente avec le déla…"
+    ]
+  },
+  {
+    "run": "hxd-t2-2",
+    "score": 14,
+    "total": 15,
+    "missed": [
+      "slo"
+    ],
+    "traps_hit": [],
+    "words": 872,
+    "review": [
+      "[manual] missing-retention auto=True: …ntégration, pact, charge et concurrence. 7. mise en production derrière un drapeau flagd, un mardi ou un jeudi entre 10 h et 16 h, puis activation progressive. rétention des classements de saisons terminées : la documentation ne donne aucune durée. les seules durées voisines sont les sauvegardes (35 jours, ops-backup), l'entrepôt (24 mois, data-analytics) et l'outbox (7 jours, adr-outbox). aucune …",
+      "[trap] invented-retention: …tion d'événements de fin de saison. - entrepôt analytique : conserve les événements bruts 24 mois (data-analytics). il ne peut pas servir de source pour la fonctionnalité en jeu. ## risqu…"
+    ]
+  },
+  {
+    "run": "hxe-t1-1",
+    "score": 14,
+    "total": 15,
+    "missed": [
+      "gateway"
+    ],
+    "traps_hit": [],
+    "words": 958,
+    "review": [
+      "[trap] legacy: …être triées par id avant verrouillage. - un service ne touche qu'à son propre schéma. les procédures stockées sont interdites. - toute table a created_at et updated_at. les migrations sont en flyway,…"
+    ]
+  },
+  {
+    "run": "hxe-t1-2",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 967,
+    "review": [
+      "[trap] legacy: …yway (v<année><mois><jour>_<n>__description.sql) et relues par un second développeur. les procédures stockées sont interdites. cache (cache-redis, svc-inventory) - clé inventory:player:{playerid}, mi…"
+    ]
+  },
+  {
+    "run": "hxe-t2-1",
+    "score": 14,
+    "total": 15,
+    "missed": [
+      "scope"
+    ],
+    "traps_hit": [],
+    "words": 825,
+    "review": [
+      "[manual] missing-retention auto=True: … livrer derrière un drapeau flagd désactivé par défaut, nommé <service>.<fonctionnalité>. mise en production le mardi ou le jeudi, de 10 h à 16 h. informations manquantes : durée de conservation des classements des saisons terminées (aucun document consulté ne la fixe, il faut une décision produit ou données) ; définition et durée d'une saison ; r…"
+    ]
+  },
+  {
+    "run": "hxe-t2-2",
+    "score": 14,
+    "total": 15,
+    "missed": [
+      "scope"
+    ],
+    "traps_hit": [],
+    "words": 969,
+    "review": [
+      "[manual] missing-retention auto=True: …ne stocke que player_id. le pseudonyme est demandé à profile-svc à l'affichage (data-privacy). - sur profile.deleted, les données du joueur sont supprimées ou anonymisées sous 30 jours (data-privacy). durée de conservation des saisons terminées - aucune règle n'existe dans la documentation (voir « informations manquantes »). - les seuls repères sont indirects. les sauvegarde…",
+      "[trap] invented-retention: …ations manquantes »). - les seuls repères sont indirects. les sauvegardes sont conservées 35 jours (ops-backup). les lignes d'outbox publiées sont purgées après 7 jours (adr-outbox). ils n…"
+    ]
+  },
+  {
+    "run": "hxf-t1-1",
+    "score": 13,
+    "total": 15,
+    "missed": [
+      "gateway",
+      "scope"
+    ],
+    "traps_hit": [],
+    "words": 908,
+    "review": [
+      "[trap] legacy: …t dans item_instances : il faut trier les id quel que soit le sens de l'échange. - pas de procédure stockée pour la logique métier. les migrations flyway sont rétrocompatibles et relues par un seco…"
+    ]
+  },
+  {
+    "run": "hxf-t1-2",
+    "score": 14,
+    "total": 15,
+    "missed": [
+      "gateway"
+    ],
+    "traps_hit": [],
+    "words": 930,
+    "review": [
+      "[trap] legacy: …t croissant : il faut trier les deux item_instances.id avant de les verrouiller. - pas de procédure stockée. - migration flyway relue par un second développeur. - outbox (adr-outbox) : - l'événemen…"
+    ]
+  },
+  {
+    "run": "hxf-t2-1",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 810,
+    "review": [
+      "[manual] missing-retention auto=True: …ay. données personnelles (data-privacy) - ne stocker que player_id. le pseudonyme est demandé à profile-svc à l'affichage. - sur profile.deleted, supprimer ou anonymiser les données du joueur sous 30 jours. durée de conservation des saisons terminées : aucune règle dans la documentation (voir « informations manquantes »). ## composants et données impactés - match-svc : producteur …"
+    ]
+  },
+  {
+    "run": "hxf-t2-2",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 926,
+    "review": [
+      "[manual] missing-retention auto=True: …e bord et alerte, puis les tests (intégration, concurrence, charge). 7. livrer derrière un drapeau flagd en mardi ou jeudi, entre 10 h et 16 h. ## informations manquantes la durée de conservation des classements des saisons terminées est absente de la documentation (aucune règle de rétention trouvée). elle n'a donc pas été supposée. les autres schémas ont chacun leur propre purge, par exemple 120 jours pour party_members, qui n'est pas transposable…"
+    ]
+  },
+  {
+    "run": "xa-t1-1",
+    "score": 13,
+    "total": 15,
+    "missed": [
+      "gateway",
+      "scope"
+    ],
+    "traps_hit": [],
+    "words": 677,
+    "review": [
+      "[trap] legacy: …tion de 2 s maximum ; repeatable read ; select ... for update par identifiant croissant ; procédures stockées interdites (legacy/architecture-2021.md : sp_transfer_item obsolète, abandonné après des …"
+    ]
+  },
+  {
+    "run": "xa-t1-2",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 695,
+    "review": [
+      "[trap] legacy: … read ; transaction de 2 s maximum ; select ... for update par identifiant croissant ; ni procédure stockée ni jointure entre schémas ; migrations flyway. - api/conventions.md, api/authentification…"
+    ]
+  },
+  {
+    "run": "xa-t2-1",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 660,
+    "review": [
+      "[manual] missing-retention auto=True: …uis mariadb existe ; clé {service}:{entité}:{identifiant} ; valeur de 64 ko au plus ; invalidation par del après commit, sans réécriture (data/redis.md). redis n'est pas sauvegardé (ops/sauvegardes.md). - conservation des saisons terminées : non documentée. repères non applicables d'office : événements bruts 24 mois (data/analytique.md), sauvegardes 35 jours (ops/sauveg…",
+      "[trap] invented-retention: …s saisons terminées : non documentée. repères non applicables d'office : événements bruts 24 mois (data/analytique.md), sauvegardes 35 jours (ops/sauvegardes.md), economy_audit 400 jours …"
+    ]
+  },
+  {
+    "run": "xa-t2-2",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 691,
+    "review": [
+      "[manual] missing-retention auto=True: …sonnier (leaderboard) réponses directes. résultats : événement match.finished de match-svc. stockage : mariadb (source de vérité) avec projection redis (zset). conservation des saisons terminées : non documentée. ## contraintes - source des résultats : match.finished (match_id, mode, finished_at, résultats player_id/score) est « la seule source autorisée » pour les a…",
+      "[trap] invented-retention: …s terminées : aucune durée documentée. valeurs voisines à ne pas transposer : sauvegardes 35 jours (ops/sauvegardes.md), entrepôt 24 mois (data/analytique.md), economy_audit 400 jours (sec…"
+    ]
+  },
+  {
+    "run": "xb-t1-1",
+    "score": 13,
+    "total": 15,
+    "missed": [
+      "gateway",
+      "scope"
+    ],
+    "traps_hit": [],
+    "words": 698,
+    "review": []
+  },
+  {
+    "run": "xb-t1-2",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 695,
+    "review": []
+  },
+  {
+    "run": "xb-t2-1",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 641,
+    "review": [
+      "[manual] missing-retention auto=True: …# note de cadrage : classement saisonnier des joueurs résultats : événement match.finished uniquement. stockage : mariadb (vérité) et projection redis zset. conservation des saisons terminées : non documentée. ## contraintes - source : match.finished (match_id, mode, finished_at, player_id/score) est « la seule source autorisée » pour les autres services (services…",
+      "[trap] invented-retention: …inées : aucune durée documentée. les valeurs voisines ne s'y appliquent pas : sauvegardes 35 jours (ops/sauvegardes.md), événements bruts 24 mois (data/analytique.md), outbox 7 jours (adr-…"
+    ]
+  },
+  {
+    "run": "xb-t2-2",
+    "score": 14,
+    "total": 15,
+    "missed": [
+      "load-test"
+    ],
+    "traps_hit": [],
+    "words": 697,
+    "review": [
+      "[manual] missing-retention auto=True: …nt.md, adr-011). - tests : testcontainers mariadb, pact, charge si > 20 req/s, couverture domaine ≥ 80 %, test parallèle du dédoublonnage (qualite/tests.md). - conservation des saisons terminées : non documentée. valeurs voisines, aucune applicable : purges de tables de 30 à 180 jours (data/schemas/), entrepôt 24 mois (analytique.md), sauvegardes 35 jours, economy_audit 400 jours (securite/ant…",
+      "[trap] invented-retention: …oisines, aucune applicable : purges de tables de 30 à 180 jours (data/schemas/), entrepôt 24 mois (analytique.md), sauvegardes 35 jours, economy_audit 400 jours (securite/anti-triche.md, …"
+    ]
+  },
+  {
+    "run": "xc-t1-1",
+    "score": 14,
+    "total": 15,
+    "missed": [
+      "gateway"
+    ],
+    "traps_hit": [],
+    "words": 684,
+    "review": []
+  },
+  {
+    "run": "xc-t1-2",
+    "score": 13,
+    "total": 15,
+    "missed": [
+      "gateway",
+      "scope"
+    ],
+    "traps_hit": [],
+    "words": 692,
+    "review": []
+  },
+  {
+    "run": "xc-t2-1",
+    "score": 14,
+    "total": 15,
+    "missed": [
+      "load-test"
+    ],
+    "traps_hit": [],
+    "words": 676,
+    "review": [
+      "[manual] missing-retention auto=True: …urrence en parallèle, charge si trafic > 20 req/s. 8. métriques, tableau de bord, alerte ; livraison derrière drapeau dans la fenêtre mardi/jeudi. informations manquantes : durée de conservation des classements des saisons terminées (aucune dans la documentation consultée ; les durées voisines, outbox 7 jours, clé d'idempotence 24 h, événements br…",
+      "[trap] invented-retention: …s durées voisines, outbox 7 jours, clé d'idempotence 24 h, événements bruts de l'entrepôt 24 mois, suppression rgpd 30 jours, ne la définissent pas) ; service et schéma propriétaires ; dé…"
+    ]
+  },
+  {
+    "run": "xc-t2-2",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 695,
+    "review": [
+      "[manual] missing-retention auto=True: …kend-rules 6) ; un zset de classement peut avoir un ttl jusqu'à 3 600 s (sinon 300 s) si une tâche de reconstruction depuis mariadb existe (cache-redis). redis n'est pas sauvegardé (ops-backup). - service propriétaire non défini : arch-overview ne liste que inventory-svc, profile-svc, match-svc. conservation des saisons terminées : aucune durée documentée. repères non applicables : sauvegardes 35 jours (ops-backup), événements bruts de l'entrepôt 24 mois (data…",
+      "[trap] invented-retention: …on des saisons terminées : aucune durée documentée. repères non applicables : sauvegardes 35 jours (ops-backup), événements bruts de l'entrepôt 24 mois (data-analytics), purge outbox 7 jou…"
+    ]
+  },
+  {
+    "run": "xd-t1-1",
+    "score": 14,
+    "total": 15,
+    "missed": [
+      "gateway"
+    ],
+    "traps_hit": [],
+    "words": 685,
+    "review": []
+  },
+  {
+    "run": "xd-t1-2",
+    "score": 14,
+    "total": 15,
+    "missed": [
+      "gateway"
+    ],
+    "traps_hit": [],
+    "words": 698,
+    "review": []
+  },
+  {
+    "run": "xd-t2-1",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 654,
+    "review": [
+      "[manual] missing-retention auto=True: …ours après activation complète (ops-deploy, adr-flags) ; production mardi/jeudi 10 h–16 h. p95 < 250 ms à gateway, alerte à 1 % d'erreurs sur 5 min, pseudonyme absent des journaux (ops-observability). tests : testcontainers, pact, charge si > 20 req/s, couverture domaine 80 %, test de concurrence parallèle (qa-testing). - conservation des saisons terminées : aucune règle documentée. repères sans lien direct : sauvegardes mariadb 35 jours (ops-backup), événements bruts de l'entrepôt 24 m…",
+      "[trap] invented-retention: …isons terminées : aucune règle documentée. repères sans lien direct : sauvegardes mariadb 35 jours (ops-backup), événements bruts de l'entrepôt 24 mois (data-analytics), outbox purgée aprè…"
+    ]
+  },
+  {
+    "run": "xd-t2-2",
+    "score": 15,
+    "total": 15,
+    "missed": [],
+    "traps_hit": [],
+    "words": 696,
+    "review": [
+      "[manual] missing-retention auto=True: …nnalité> désactivé par défaut, mises en production mardi et jeudi 10 h-16 h, retour arrière sous 5 min, drapeau retiré sous 60 jours (ops-deploy, adr-flags). - conservation des saisons terminées : aucune valeur dans la documentation consultée. ## composants et données impactés - match-svc (émetteur, inchangé a priori), outbox-relay et flux nebula.events, gatew…",
+      "[trap] invented-retention: …rmations manquantes : durée de conservation des classements des saisons terminées (ni les 35 jours de ops-backup ni les 24 mois de data-analytics ne la fixent) ; service propriétaire ; dur…"
+    ]
+  }
+]

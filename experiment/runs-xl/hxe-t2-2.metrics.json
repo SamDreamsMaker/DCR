@@ -1,0 +1,52 @@
+{
+  "run": "hxe-t2-2",
+  "is_error": false,
+  "model": [
+    "claude-sonnet-5-5"
+  ],
+  "api_requests": 4,
+  "tool_calls": 3,
+  "tool_calls_failed": 0,
+  "tool_calls_by_tool": {
+    "mcp__dcr__catalog": 1,
+    "mcp__dcr__resolve": 2
+  },
+  "documentation_bytes_received": 20064,
+  "tokens": {
+    "prompt_total": 35903,
+    "uncached_input": 8,
+    "cache_write": 9253,
+    "cache_read": 26642,
+    "output": 3010,
+    "context_first_request": 3751,
+    "context_last_request": 13004,
+    "context_growth": 9253
+  },
+  "cost_usd": 0.0697922,
+  "duration_s": 20.4,
+  "access_violations": [],
+  "calls": [
+    {
+      "tool": "mcp__dcr__catalog",
+      "input": {},
+      "bytes": 7573,
+      "error": false
+    },
+    {
+      "tool": "mcp__dcr__resolve",
+      "input": {
+        "sequence": "@backend-change svc-match svc-parties schema-parties data-retention-joueurs @release"
+      },
+      "bytes": 10639,
+      "error": false
+    },
+    {
+      "tool": "mcp__dcr__resolve",
+      "input": {
+        "sequence": "data-privacy adr-flux-evenements ops-backup"
+      },
+      "bytes": 1852,
+      "error": false
+    }
+  ]
+}

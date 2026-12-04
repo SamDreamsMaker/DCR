@@ -1,0 +1,53 @@
+{
+  "run": "hxf-t2-2",
+  "is_error": false,
+  "model": [
+    "claude-sonnet-5-5"
+  ],
+  "api_requests": 4,
+  "tool_calls": 3,
+  "tool_calls_failed": 0,
+  "tool_calls_by_tool": {
+    "mcp__dcr__catalog": 1,
+    "mcp__dcr__resolve": 2
+  },
+  "documentation_bytes_received": 24369,
+  "tokens": {
+    "prompt_total": 38938,
+    "uncached_input": 8,
+    "cache_write": 7277,
+    "cache_read": 31653,
+    "output": 3001,
+    "context_first_request": 3751,
+    "context_last_request": 14874,
+    "context_growth": 11123
+  },
+  "cost_usd": 0.0622993,
+  "duration_s": 20.3,
+  "access_violations": [],
+  "calls": [
+    {
+      "tool": "mcp__dcr__catalog",
+      "input": {},
+      "bytes": 8771,
+      "error": false
+    },
+    {
+      "tool": "mcp__dcr__resolve",
+      "input": {
+        "sequence": "@backend-change svc-parties schema-parties svc-match data-retention-joueurs @release api-auth"
+      },
+      "bytes": 11300,
+      "error": false
+    },
+    {
+      "tool": "mcp__dcr__resolve",
+      "input": {
+        "sequence": "adr-schema-evenements adr-flux-evenements data-privacy data-dictionnaire-evenements adr-dates-utc adr-identifiants-ulid",
+        "exclude": "@backend-change"
+      },
+      "bytes": 4298,
+      "error": false
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"ts": "2026-11-30T16:10:55.762+00:00", "op": "catalog", "status": "success", "duration_ms": 45.003, "bytes_returned": 7573, "groups": ""}
+{"ts": "2026-11-30T16:10:58.954+00:00", "op": "catalog", "status": "success", "duration_ms": 42.337, "bytes_returned": 2713, "groups": "services architecture securite"}
+{"ts": "2026-11-30T16:11:02.545+00:00", "op": "catalog", "status": "success", "duration_ms": 45.826, "bytes_returned": 3183, "groups": "data api adr"}
+{"ts": "2026-11-30T16:11:06.093+00:00", "op": "resolve", "status": "success", "duration_ms": 3.287, "bytes_returned": 6835, "sequence": "@inventory @data api-auth", "exclude": null, "files_loaded": 8, "duplicates_removed": 0}
+{"ts": "2026-11-30T16:11:11.787+00:00", "op": "resolve", "status": "success", "duration_ms": 2.987, "bytes_returned": 4714, "sequence": "@release adr-schema-evenements adr-flags api-openapi data-dictionnaire-evenements", "exclude": null, "files_loaded": 7, "duplicates_removed": 0}
+{"ts": "2026-11-30T16:11:16.042+00:00", "op": "resolve", "status": "success", "duration_ms": 1.81, "bytes_returned": 1412, "sequence": "svc-profile data-privacy", "exclude": null, "files_loaded": 2, "duplicates_removed": 0}

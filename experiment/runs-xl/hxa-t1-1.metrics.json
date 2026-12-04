@@ -1,0 +1,156 @@
+{
+  "run": "hxa-t1-1",
+  "is_error": false,
+  "model": [
+    "claude-sonnet-5-5"
+  ],
+  "api_requests": 5,
+  "tool_calls": 15,
+  "tool_calls_failed": 0,
+  "tool_calls_by_tool": {
+    "Glob": 1,
+    "Read": 12,
+    "Grep": 2
+  },
+  "documentation_bytes_received": 12534,
+  "tokens": {
+    "prompt_total": 45679,
+    "uncached_input": 10,
+    "cache_write": 8788,
+    "cache_read": 36881,
+    "output": 3783,
+    "context_first_request": 5385,
+    "context_last_request": 12999,
+    "context_growth": 7614
+  },
+  "cost_usd": 0.07669010000000001,
+  "duration_s": 26.8,
+  "access_violations": [],
+  "calls": [
+    {
+      "tool": "Glob",
+      "input": {
+        "pattern": "**/*.md",
+        "path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs"
+      },
+      "bytes": 3003,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\services\\inventaire.md"
+      },
+      "bytes": 1097,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\architecture\\regles-backend.md"
+      },
+      "bytes": 1085,
+      "error": false
+    },
+    {
+      "tool": "Grep",
+      "input": {
+        "pattern": "(?i)inventaire|échange|trade",
+        "path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs",
+        "output_mode": "files_with_matches"
+      },
+      "bytes": 127,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\adr\\adr-007-outbox.md"
+      },
+      "bytes": 621,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\data\\redis.md"
+      },
+      "bytes": 864,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\api\\conventions.md"
+      },
+      "bytes": 743,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\api\\webhooks.md"
+      },
+      "bytes": 465,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\securite\\anti-triche.md"
+      },
+      "bytes": 669,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\api\\authentification.md"
+      },
+      "bytes": 632,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\client\\inventaire-ui.md"
+      },
+      "bytes": 716,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\data\\mariadb.md"
+      },
+      "bytes": 918,
+      "error": false
+    },
+    {
+      "tool": "Grep",
+      "input": {
+        "pattern": "economy_audit|TRANSFER_RATE|item_removed|item_granted",
+        "path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs",
+        "output_mode": "content"
+      },
+      "bytes": 539,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\adr\\adr-011-flagd.md"
+      },
+      "bytes": 526,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\qualite\\tests.md"
+      },
+      "bytes": 529,
+      "error": false
+    }
+  ]
+}

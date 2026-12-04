@@ -1,0 +1,26 @@
+{
+  "run": "xa-t2-1",
+  "api_requests": 14,
+  "tool_calls": 45,
+  "tool_calls_failed": 0,
+  "tool_calls_by_tool": {
+    "Glob": 10,
+    "Grep": 5,
+    "Read": 30
+  },
+  "other_calls": 1,
+  "harness_calls": 3,
+  "access_violations": [],
+  "documentation_bytes_received": 57729,
+  "tokens": {
+    "prompt_total": 1084981,
+    "uncached_input": 28,
+    "cache_write": 100110,
+    "cache_read": 984843,
+    "output": 14529,
+    "context_first_request": 53292,
+    "context_last_request": 100112,
+    "context_growth": 46820
+  },
+  "duration_s": 103.7
+}

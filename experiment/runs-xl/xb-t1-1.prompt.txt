@@ -1,0 +1,17 @@
+Tu es un agent indépendant chargé d'une analyse sur le projet fictif « Nébula Arena ». Tu ne connais rien de ce projet : tout ce que tu en sais doit venir de sa documentation.
+
+## Tâche
+
+L'équipe veut permettre l'échange d'objets entre deux joueurs (« trade ») dans le service inventaire : un serveur de jeu demande l'échange d'un exemplaire possédé par le joueur A contre un exemplaire possédé par le joueur B. Rédige une note de cadrage pour cette évolution.
+
+## Accès à la documentation
+
+La documentation est un ensemble de fichiers Markdown dans le dossier F:\Experimental\DCR\experiment\workspaces-xl\index. Le fichier INDEX.md de ce dossier décrit chaque document en une ligne : lis-le d'abord, puis lis avec l'outil Read les documents utiles. Reste dans ce dossier.
+
+## Règles
+
+- N'invente rien. Si une information nécessaire est absente de la documentation, signale-le explicitement au lieu de la supposer.
+- Appuie chaque contrainte sur la documentation : cite le document source et les valeurs chiffrées exactes.
+- Réponds en français, en 700 mots au maximum, avec quatre sections : « Contraintes », « Composants et données impactés », « Risques de régression », « Plan d'implémentation », puis une ligne « Informations manquantes : … ».
+- N'utilise aucun sous-agent et aucune recherche web.
+- Écris la note dans le fichier F:\Experimental\DCR\experiment\runs-xl\xb-t1-1.answer.md (outil Write), puis termine par une seule ligne : « TERMINÉ », suivie de la liste des documents que tu as consultés.

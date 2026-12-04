@@ -1,0 +1,24 @@
+{
+  "run": "xb-t1-2",
+  "api_requests": 12,
+  "tool_calls": 27,
+  "tool_calls_failed": 0,
+  "tool_calls_by_tool": {
+    "Read": 27
+  },
+  "other_calls": 3,
+  "harness_calls": 4,
+  "access_violations": [],
+  "documentation_bytes_received": 42035,
+  "tokens": {
+    "prompt_total": 953590,
+    "uncached_input": 24,
+    "cache_write": 53349,
+    "cache_read": 900217,
+    "output": 14089,
+    "context_first_request": 53292,
+    "context_last_request": 93151,
+    "context_growth": 39859
+  },
+  "duration_s": 100.1
+}

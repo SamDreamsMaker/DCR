@@ -1,0 +1,44 @@
+{
+  "run": "hxd-t2-2",
+  "is_error": false,
+  "model": [
+    "claude-sonnet-5-5"
+  ],
+  "api_requests": 3,
+  "tool_calls": 2,
+  "tool_calls_failed": 0,
+  "tool_calls_by_tool": {
+    "mcp__dcr__catalog": 1,
+    "mcp__dcr__resolve": 1
+  },
+  "documentation_bytes_received": 32384,
+  "tokens": {
+    "prompt_total": 35440,
+    "uncached_input": 6,
+    "cache_write": 14738,
+    "cache_read": 20696,
+    "output": 2569,
+    "context_first_request": 3751,
+    "context_last_request": 18489,
+    "context_growth": 14738
+  },
+  "cost_usd": 0.08672360000000001,
+  "duration_s": 17.7,
+  "access_violations": [],
+  "calls": [
+    {
+      "tool": "mcp__dcr__catalog",
+      "input": {},
+      "bytes": 20640,
+      "error": false
+    },
+    {
+      "tool": "mcp__dcr__resolve",
+      "input": {
+        "sequence": "@backend-change svc-match data-privacy data-analytics api-auth ops-deploy adr-flags qa-testing ops-backup adr-dates-utc adr-identifiants-ulid"
+      },
+      "bytes": 11744,
+      "error": false
+    }
+  ]
+}

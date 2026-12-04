@@ -1,0 +1,5 @@
+{"ts": "2026-11-30T16:10:56.508+00:00", "op": "catalog", "status": "success", "duration_ms": 40.108, "bytes_returned": 7573, "groups": ""}
+{"ts": "2026-11-30T16:11:00.297+00:00", "op": "catalog", "status": "success", "duration_ms": 40.557, "bytes_returned": 4761, "groups": "services data architecture data/schemas"}
+{"ts": "2026-11-30T16:11:03.773+00:00", "op": "resolve", "status": "success", "duration_ms": 2.96, "bytes_returned": 6419, "sequence": "svc-match @backend-change", "exclude": null, "files_loaded": 7, "duplicates_removed": 0}
+{"ts": "2026-11-30T16:11:08.374+00:00", "op": "catalog", "status": "success", "duration_ms": 39.607, "bytes_returned": 3440, "groups": "adr api ops"}
+{"ts": "2026-11-30T16:11:12.827+00:00", "op": "resolve", "status": "success", "duration_ms": 3.704, "bytes_returned": 6686, "sequence": "api-auth adr-schema-evenements data-privacy adr-flags data-analytics @release adr-dates-utc adr-identifiants-ulid ops-backup", "exclude": "svc-match @backend-change", "files_loaded": 11, "duplicates_removed": 0}

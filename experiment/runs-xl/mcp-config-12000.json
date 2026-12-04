@@ -1,0 +1,1 @@
+{"mcpServers": {"dcr": {"command": "C:\\Program Files\\Python313\\python.exe", "args": ["-m", "dcr", "--root", "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\dcr-threshold-12000", "mcp"], "env": {"PYTHONPATH": "F:\\Experimental\\DCR"}}}}

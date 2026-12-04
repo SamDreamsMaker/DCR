@@ -1,0 +1,58 @@
+[
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\runs\\c-t2-1.prompt.txt",
+    "result_bytes": 2784,
+    "error": false,
+    "role": "harness"
+  },
+  {
+    "tool": "Bash",
+    "target": "python F:\\\\Experimental\\\\DCR\\\\experiment\\\\ctx.py c-t2-1 catalog",
+    "result_bytes": 160,
+    "error": true,
+    "role": "docs"
+  },
+  {
+    "tool": "PowerShell",
+    "target": "python F:\\Experimental\\DCR\\experiment\\ctx.py c-t2-1 catalog",
+    "result_bytes": 3478,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "PowerShell",
+    "target": "python F:\\Experimental\\DCR\\experiment\\ctx.py c-t2-1 resolve \"@backend-change svc-match api-auth data-privacy data-analytics @release adr-flags\"",
+    "result_bytes": 10566,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "PowerShell",
+    "target": "python F:\\Experimental\\DCR\\experiment\\ctx.py c-t2-1 resolve \"ops-backup svc-profile sec-anticheat\" --exclude \"arch-overview backend-rules api-conventions db-mariadb cache-redis adr-outbox svc-match api-auth data-privacy data-analytics qa-testing ops-deploy ops-observability adr-flags\"",
+    "result_bytes": 1922,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Write",
+    "target": "F:\\Experimental\\DCR\\experiment\\runs\\c-t2-1.answer.md",
+    "result_bytes": 150,
+    "error": false,
+    "role": "harness"
+  },
+  {
+    "tool": "PowerShell",
+    "target": "(Get-Content -Raw \"F:\\Experimental\\DCR\\experiment\\runs\\c-t2-1.answer.md\" -Encoding UTF8 | Measure-Object -Word).Words",
+    "result_bytes": 3,
+    "error": false,
+    "role": "other"
+  },
+  {
+    "tool": "SubagentHandback",
+    "target": "{\"message\": \"La note de cadrage est écrite dans F:\\\\Experimental\\\\DCR\\\\experiment\\\\runs\\\\c-t2-1.answer.md (644 mots, soit moins que la limite de 700). Elle a les quatre sections demandées, suivies de la ligne « Informations manquantes ».\\n\\nSur les trois points demandés :\\n- **Origine des résultats*",
+    "result_bytes": 61,
+    "error": false,
+    "role": "harness"
+  }
+]

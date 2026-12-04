@@ -1,0 +1,22 @@
+{
+  "adr": "Décisions d'architecture (ADR) : une décision par document",
+  "api": "Règles des API offertes aux serveurs de jeu : conventions, authentification et portées, webhooks, SDK",
+  "architecture": "Vue d'ensemble du backend et règles d'architecture impératives",
+  "art": "Production graphique : modélisation, textures, animations, export",
+  "audio": "Production audio : musique, effets, voix, mixage",
+  "client": "Interface du client de jeu : écrans, commandes, accessibilité",
+  "data": "Stockage et données : MariaDB, Redis, données personnelles, analytique",
+  "data/schemas": "Un document par schéma MariaDB : tables, index, purge",
+  "equipe": "Fonctionnement de l'équipe : rituels, revues, conventions",
+  "gameplay/arenes": "Fiches des arènes",
+  "gameplay/modes": "Règles des modes de jeu",
+  "gameplay/personnages": "Fiches des personnages jouables",
+  "juridique": "Documents juridiques : conditions, licences, marques",
+  "legacy": "Documents obsolètes, conservés pour l'historique",
+  "ops": "Exploitation : déploiement, observabilité, sauvegardes, astreinte, infrastructure",
+  "ops/runbooks": "Un runbook par service : alertes, seuils, redémarrage",
+  "outils": "Outils de développement : construction, intégration continue, débogage",
+  "qualite": "Exigences de test du backend et recette du client",
+  "securite": "Anti-triche et économie, sécurité des systèmes",
+  "services": "Une fiche par service backend : rôle, données, API, événements"
+}

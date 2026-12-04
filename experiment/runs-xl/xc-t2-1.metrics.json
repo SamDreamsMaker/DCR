@@ -1,0 +1,24 @@
+{
+  "run": "xc-t2-1",
+  "api_requests": 7,
+  "tool_calls": 3,
+  "tool_calls_failed": 0,
+  "tool_calls_by_tool": {
+    "Bash": 3
+  },
+  "other_calls": 2,
+  "harness_calls": 3,
+  "access_violations": [],
+  "documentation_bytes_received": 34464,
+  "tokens": {
+    "prompt_total": 503621,
+    "uncached_input": 14,
+    "cache_write": 84722,
+    "cache_read": 418885,
+    "output": 9725,
+    "context_first_request": 53292,
+    "context_last_request": 84724,
+    "context_growth": 31432
+  },
+  "duration_s": 78.6
+}

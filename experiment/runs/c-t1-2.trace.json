@@ -1,0 +1,72 @@
+[
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\runs\\c-t1-2.prompt.txt",
+    "result_bytes": 2691,
+    "error": false,
+    "role": "harness"
+  },
+  {
+    "tool": "Bash",
+    "target": "python F:\\\\Experimental\\\\DCR\\\\experiment\\\\ctx.py c-t1-2 catalog",
+    "result_bytes": 172,
+    "error": true,
+    "role": "docs"
+  },
+  {
+    "tool": "PowerShell",
+    "target": "python F:\\Experimental\\DCR\\experiment\\ctx.py c-t1-2 catalog",
+    "result_bytes": 3478,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "PowerShell",
+    "target": "python F:\\Experimental\\DCR\\experiment\\ctx.py c-t1-2 resolve \"@inventory @data api-auth arch-overview adr-flags ops-deploy qa-testing ops-observability\"",
+    "result_bytes": 10307,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "PowerShell",
+    "target": "python F:\\Experimental\\DCR\\experiment\\ctx.py c-t1-2 resolve \"svc-profile data-privacy data-analytics\"",
+    "result_bytes": 1923,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Write",
+    "target": "F:\\Experimental\\DCR\\experiment\\runs\\c-t1-2.answer.md",
+    "result_bytes": 150,
+    "error": false,
+    "role": "harness"
+  },
+  {
+    "tool": "PowerShell",
+    "target": "(Get-Content F:\\Experimental\\DCR\\experiment\\runs\\c-t1-2.answer.md -Raw -Encoding UTF8 | Measure-Object -Word).Words",
+    "result_bytes": 3,
+    "error": false,
+    "role": "other"
+  },
+  {
+    "tool": "Bash",
+    "target": "cd \"F:/Experimental/DCR/experiment/runs\" && python - <<'EOF'\np='c-t1-2.answer.md'\ns=open(p,encoding='utf-8').read()\nreps=[\n(\"- **Plafond d'inventaire** : 500 exemplaires par joueur (svc-inventory) ; un échange 1 contre 1 laisse les compteurs inchangés (déduction de ma part).\\n\",\"- **Plafond** : 500 ",
+    "result_bytes": 7,
+    "error": false,
+    "role": "other"
+  },
+  {
+    "tool": "Bash",
+    "target": "cd \"F:/Experimental/DCR/experiment/runs\" && python - <<'EOF'\np='c-t1-2.answer.md'\ns=open(p,encoding='utf-8').read()\nreps=[\n(\"; identifiants opaques ; 50 req/s par jeton, sinon `429`.\",\"; 50 req/s par jeton, sinon `429`.\"),\n(\"- **Un service, un schéma** (backend-rules n°2) : l'âge du compte relève de",
+    "result_bytes": 7,
+    "error": false,
+    "role": "other"
+  },
+  {
+    "tool": "SubagentHandback",
+    "target": "{\"message\": \"TERMINÉ — documents consultés : svc-inventory, backend-rules, api-conventions, sec-anticheat, db-mariadb, cache-redis, adr-outbox, api-auth, arch-overview, adr-flags, ops-deploy, qa-testing, ops-observability, svc-profile, data-privacy, data-analytics (catalogue consulté ; chargés via d",
+    "result_bytes": 61,
+    "error": false,
+    "role": "harness"
+  }
+]

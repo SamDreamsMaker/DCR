@@ -1,0 +1,24 @@
+{
+  "run": "xc-t1-2",
+  "api_requests": 7,
+  "tool_calls": 3,
+  "tool_calls_failed": 0,
+  "tool_calls_by_tool": {
+    "PowerShell": 3
+  },
+  "other_calls": 2,
+  "harness_calls": 10,
+  "access_violations": [],
+  "documentation_bytes_received": 32585,
+  "tokens": {
+    "prompt_total": 500097,
+    "uncached_input": 14,
+    "cache_write": 44931,
+    "cache_read": 455152,
+    "output": 9896,
+    "context_first_request": 53292,
+    "context_last_request": 84733,
+    "context_growth": 31441
+  },
+  "duration_s": 78.5
+}

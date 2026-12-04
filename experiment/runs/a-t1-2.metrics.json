@@ -1,0 +1,26 @@
+{
+  "run": "a-t1-2",
+  "api_requests": 10,
+  "tool_calls": 20,
+  "tool_calls_failed": 0,
+  "tool_calls_by_tool": {
+    "Glob": 1,
+    "Read": 18,
+    "Grep": 1
+  },
+  "other_calls": 2,
+  "harness_calls": 4,
+  "access_violations": [],
+  "documentation_bytes_received": 14388,
+  "tokens": {
+    "prompt_total": 652953,
+    "uncached_input": 20,
+    "cache_write": 36462,
+    "cache_read": 616471,
+    "output": 10058,
+    "context_first_request": 53292,
+    "context_last_request": 76264,
+    "context_growth": 22972
+  },
+  "duration_s": 70.4
+}

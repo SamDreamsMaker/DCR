@@ -1,0 +1,24 @@
+{
+  "run": "xd-t1-1",
+  "api_requests": 11,
+  "tool_calls": 6,
+  "tool_calls_failed": 0,
+  "tool_calls_by_tool": {
+    "Bash": 6
+  },
+  "other_calls": 2,
+  "harness_calls": 4,
+  "access_violations": [],
+  "documentation_bytes_received": 26424,
+  "tokens": {
+    "prompt_total": 761411,
+    "uncached_input": 22,
+    "cache_write": 80549,
+    "cache_read": 680840,
+    "output": 8848,
+    "context_first_request": 53292,
+    "context_last_request": 80551,
+    "context_growth": 27259
+  },
+  "duration_s": 76.4
+}

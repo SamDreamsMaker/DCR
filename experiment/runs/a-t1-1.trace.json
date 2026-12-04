@@ -1,0 +1,233 @@
+[
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\runs\\a-t1-1.prompt.txt",
+    "result_bytes": 1510,
+    "error": false,
+    "role": "harness"
+  },
+  {
+    "tool": "Glob",
+    "target": "**/* in F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs",
+    "result_bytes": 1531,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\services\\inventaire.md",
+    "result_bytes": 1097,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\architecture\\vue-ensemble.md",
+    "result_bytes": 1160,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\architecture\\regles-backend.md",
+    "result_bytes": 1085,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\data\\mariadb.md",
+    "result_bytes": 918,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\data\\redis.md",
+    "result_bytes": 864,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\data\\donnees-personnelles.md",
+    "result_bytes": 608,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\data\\analytique.md",
+    "result_bytes": 475,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\api\\conventions.md",
+    "result_bytes": 743,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\api\\authentification.md",
+    "result_bytes": 632,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\api\\webhooks.md",
+    "result_bytes": 465,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\securite\\anti-triche.md",
+    "result_bytes": 669,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\adr\\adr-007-outbox.md",
+    "result_bytes": 621,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\adr\\adr-003-rest.md",
+    "result_bytes": 464,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\adr\\adr-011-flagd.md",
+    "result_bytes": 526,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\qualite\\tests.md",
+    "result_bytes": 529,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\services\\boutique.md",
+    "result_bytes": 535,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\services\\notifications.md",
+    "result_bytes": 394,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\services\\profil.md",
+    "result_bytes": 723,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\services\\matchmaking.md",
+    "result_bytes": 890,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\ops\\deploiement.md",
+    "result_bytes": 590,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\ops\\observabilite.md",
+    "result_bytes": 572,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\ops\\sauvegardes.md",
+    "result_bytes": 420,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\ops\\astreinte.md",
+    "result_bytes": 344,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\legacy\\architecture-2021.md",
+    "result_bytes": 544,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\equipe\\onboarding.md",
+    "result_bytes": 381,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\client\\ui-guidelines.md",
+    "result_bytes": 365,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\workspaces\\classic\\docs\\audio\\pipeline-audio.md",
+    "result_bytes": 342,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Write",
+    "target": "F:\\Experimental\\DCR\\experiment\\runs\\a-t1-1.answer.md",
+    "result_bytes": 150,
+    "error": false,
+    "role": "harness"
+  },
+  {
+    "tool": "Bash",
+    "target": "wc -w \"F:/Experimental/DCR/experiment/runs/a-t1-1.answer.md\"",
+    "result_bytes": 56,
+    "error": false,
+    "role": "other"
+  },
+  {
+    "tool": "Edit",
+    "target": "F:\\Experimental\\DCR\\experiment\\runs\\a-t1-1.answer.md",
+    "result_bytes": 160,
+    "error": false,
+    "role": "harness"
+  },
+  {
+    "tool": "SubagentHandback",
+    "target": "{\"message\": \"TERMINÉ — documents consultés : services/inventaire.md, architecture/vue-ensemble.md, architecture/regles-backend.md, data/mariadb.md, data/redis.md, data/donnees-personnelles.md, data/analytique.md, api/conventions.md, api/authentification.md, api/webhooks.md, securite/anti-triche.md, ",
+    "result_bytes": 61,
+    "error": false,
+    "role": "harness"
+  }
+]

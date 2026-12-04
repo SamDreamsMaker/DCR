@@ -1,0 +1,72 @@
+[
+  {
+    "tool": "Read",
+    "target": "F:\\Experimental\\DCR\\experiment\\runs\\c-t1-1.prompt.txt",
+    "result_bytes": 2691,
+    "error": false,
+    "role": "harness"
+  },
+  {
+    "tool": "Bash",
+    "target": "python F:\\\\Experimental\\\\DCR\\\\experiment\\\\ctx.py c-t1-1 catalog",
+    "result_bytes": 160,
+    "error": true,
+    "role": "docs"
+  },
+  {
+    "tool": "PowerShell",
+    "target": "python F:\\Experimental\\DCR\\experiment\\ctx.py c-t1-1 catalog",
+    "result_bytes": 3478,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "PowerShell",
+    "target": "python F:\\Experimental\\DCR\\experiment\\ctx.py c-t1-1 resolve \"@inventory @data api-auth @release adr-flags arch-overview\"",
+    "result_bytes": 10307,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "PowerShell",
+    "target": "python F:\\Experimental\\DCR\\experiment\\ctx.py c-t1-1 resolve \"data-privacy svc-profile data-analytics\" --exclude \"@inventory @data api-auth @release adr-flags arch-overview\"",
+    "result_bytes": 1923,
+    "error": false,
+    "role": "docs"
+  },
+  {
+    "tool": "Write",
+    "target": "F:\\Experimental\\DCR\\experiment\\runs\\c-t1-1.answer.md",
+    "result_bytes": 150,
+    "error": false,
+    "role": "harness"
+  },
+  {
+    "tool": "PowerShell",
+    "target": "(Get-Content -Raw -Encoding UTF8 \"F:\\Experimental\\DCR\\experiment\\runs\\c-t1-1.answer.md\" | Measure-Object -Word).Words",
+    "result_bytes": 3,
+    "error": false,
+    "role": "other"
+  },
+  {
+    "tool": "Write",
+    "target": "F:\\Experimental\\DCR\\experiment\\runs\\c-t1-1.answer.md",
+    "result_bytes": 160,
+    "error": false,
+    "role": "harness"
+  },
+  {
+    "tool": "PowerShell",
+    "target": "(Get-Content -Raw -Encoding UTF8 \"F:\\Experimental\\DCR\\experiment\\runs\\c-t1-1.answer.md\" | Measure-Object -Word).Words",
+    "result_bytes": 3,
+    "error": false,
+    "role": "other"
+  },
+  {
+    "tool": "SubagentHandback",
+    "target": "{\"message\": \"La note de cadrage est écrite dans F:\\\\Experimental\\\\DCR\\\\experiment\\\\runs\\\\c-t1-1.answer.md. Elle fait 676 mots (compte PowerShell Measure-Object -Word), sous la limite de 700. Elle a les quatre sections demandées, plus la ligne « Informations manquantes ».\\n\\nChaque contrainte cite so",
+    "result_bytes": 61,
+    "error": false,
+    "role": "harness"
+  }
+]

@@ -1,0 +1,4 @@
+{
+  "t1": "L'équipe veut permettre l'échange d'objets entre deux joueurs (« trade ») dans le service inventaire : un serveur de jeu demande l'échange d'un exemplaire possédé par le joueur A contre un exemplaire possédé par le joueur B. Rédige une note de cadrage pour cette évolution.",
+  "t2": "L'équipe veut ajouter un classement saisonnier des joueurs (« leaderboard »), calculé à partir des résultats des parties et consultable par les serveurs de jeu. Rédige une note de cadrage pour cette évolution. Précise notamment d'où proviennent les résultats, où le classement est stocké, et combien de temps sont conservés les classements des saisons terminées."
+}

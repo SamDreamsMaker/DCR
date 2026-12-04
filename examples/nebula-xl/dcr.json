@@ -1,0 +1,1190 @@
+{
+  "schema_version": 2,
+  "sources": [
+    "docs"
+  ],
+  "files": {
+    "adr-langage-serveur": {
+      "path": "docs/adr/adr-001-langage-serveur.md",
+      "description": "ADR-001 : Go pour les services backend"
+    },
+    "adr-depot-unique": {
+      "path": "docs/adr/adr-002-depot-unique.md",
+      "description": "ADR-002 : Un dépôt unique pour le backend"
+    },
+    "adr-rest": {
+      "path": "docs/adr/adr-003-rest.md",
+      "description": "ADR-003 : choix de REST plutôt que gRPC pour les API des serveurs de jeu"
+    },
+    "adr-dates-utc": {
+      "path": "docs/adr/adr-004-dates-utc.md",
+      "description": "ADR-004 : Dates en UTC"
+    },
+    "adr-identifiants-ulid": {
+      "path": "docs/adr/adr-005-identifiants-ulid.md",
+      "description": "ADR-005 : Identifiants ULID"
+    },
+    "adr-kubernetes": {
+      "path": "docs/adr/adr-006-kubernetes.md",
+      "description": "ADR-006 : Kubernetes pour l'orchestration"
+    },
+    "adr-outbox": {
+      "path": "docs/adr/adr-007-outbox.md",
+      "description": "ADR-007 : outbox transactionnelle, publication des événements, garanties de livraison"
+    },
+    "adr-prometheus": {
+      "path": "docs/adr/adr-008-prometheus.md",
+      "description": "ADR-008 : Prometheus pour les métriques"
+    },
+    "adr-opentelemetry": {
+      "path": "docs/adr/adr-009-opentelemetry.md",
+      "description": "ADR-009 : OpenTelemetry pour les traces"
+    },
+    "adr-schema-evenements": {
+      "path": "docs/adr/adr-010-schema-evenements.md",
+      "description": "ADR-010 : Événements JSON versionnés"
+    },
+    "adr-flags": {
+      "path": "docs/adr/adr-011-flagd.md",
+      "description": "ADR-011 : drapeaux de fonctionnalité avec flagd, nommage, durée de vie"
+    },
+    "adr-websocket-chat": {
+      "path": "docs/adr/adr-012-websocket-chat.md",
+      "description": "ADR-012 : WebSocket pour le chat"
+    },
+    "adr-stockage-rediffusions": {
+      "path": "docs/adr/adr-013-stockage-rediffusions.md",
+      "description": "ADR-013 : Stockage objet pour les rediffusions"
+    },
+    "adr-flux-evenements": {
+      "path": "docs/adr/adr-014-flux-evenements.md",
+      "description": "ADR-014 : NATS JetStream pour le flux d'événements"
+    },
+    "adr-textes-icu": {
+      "path": "docs/adr/adr-015-textes-icu.md",
+      "description": "ADR-015 : Format ICU pour les textes traduits"
+    },
+    "adr-dependances": {
+      "path": "docs/adr/adr-016-dependances.md",
+      "description": "ADR-016 : Mise à jour des dépendances"
+    },
+    "adr-documentation": {
+      "path": "docs/adr/adr-017-documentation.md",
+      "description": "ADR-017 : Documentation dans le dépôt"
+    },
+    "adr-tronc-commun": {
+      "path": "docs/adr/adr-018-tronc-commun.md",
+      "description": "ADR-018 : Développement sur tronc commun"
+    },
+    "adr-coffre-secrets": {
+      "path": "docs/adr/adr-019-coffre-secrets.md",
+      "description": "ADR-019 : Coffre-fort pour les secrets"
+    },
+    "adr-cdn-unique": {
+      "path": "docs/adr/adr-020-cdn-unique.md",
+      "description": "ADR-020 : Un seul CDN pour le contenu du client"
+    },
+    "adr-compression": {
+      "path": "docs/adr/adr-021-compression.md",
+      "description": "ADR-021 : Compression Brotli"
+    },
+    "adr-trois-regions": {
+      "path": "docs/adr/adr-022-trois-regions.md",
+      "description": "ADR-022 : Trois régions d'hébergement"
+    },
+    "adr-images-minimales": {
+      "path": "docs/adr/adr-023-images-minimales.md",
+      "description": "ADR-023 : Images de conteneur minimales"
+    },
+    "api-auth": {
+      "path": "docs/api/authentification.md",
+      "description": "Authentification des serveurs de jeu : mTLS, jetons JWT, portées (scopes)"
+    },
+    "api-changelog": {
+      "path": "docs/api/changelog.md",
+      "description": "API : journal des changements"
+    },
+    "api-conventions": {
+      "path": "docs/api/conventions.md",
+      "description": "Conventions d'API : versionnement, format d'erreur, pagination, limite de débit"
+    },
+    "api-deprecation": {
+      "path": "docs/api/deprecation.md",
+      "description": "API : politique de dépréciation"
+    },
+    "api-environnement-test": {
+      "path": "docs/api/environnement-test.md",
+      "description": "API : environnement de test"
+    },
+    "api-exemples": {
+      "path": "docs/api/exemples.md",
+      "description": "API : exemples d'appels"
+    },
+    "api-openapi": {
+      "path": "docs/api/openapi.md",
+      "description": "API : contrats OpenAPI"
+    },
+    "api-sdk-unreal": {
+      "path": "docs/api/sdk-unreal.md",
+      "description": "API : sDK Unreal"
+    },
+    "api-webhooks": {
+      "path": "docs/api/webhooks.md",
+      "description": "Webhooks sortants vers les partenaires tournois : signature, nouvelles tentatives"
+    },
+    "backend-rules": {
+      "path": "docs/architecture/regles-backend.md",
+      "description": "Règles d'architecture impératives : accès aux données, un schéma par service, appels entre services, idempotence"
+    },
+    "arch-overview": {
+      "path": "docs/architecture/vue-ensemble.md",
+      "description": "Vue d'ensemble : composants du backend (gateway, services, MariaDB, Redis, outbox-relay) et flux nominal"
+    },
+    "art-animations": {
+      "path": "docs/art/animations.md",
+      "description": "Art : animations"
+    },
+    "art-capture-mouvement": {
+      "path": "docs/art/capture-mouvement.md",
+      "description": "Art : capture de mouvement"
+    },
+    "art-concepts": {
+      "path": "docs/art/concepts.md",
+      "description": "Art : concepts"
+    },
+    "art-eclairage": {
+      "path": "docs/art/eclairage.md",
+      "description": "Art : éclairage"
+    },
+    "art-effets-visuels": {
+      "path": "docs/art/effets-visuels.md",
+      "description": "Art : effets visuels"
+    },
+    "art-environnements": {
+      "path": "docs/art/environnements.md",
+      "description": "Art : environnements"
+    },
+    "art-export": {
+      "path": "docs/art/export.md",
+      "description": "Art : export des ressources"
+    },
+    "art-modelisation-personnages": {
+      "path": "docs/art/modelisation-personnages.md",
+      "description": "Art : modélisation des personnages"
+    },
+    "art-niveaux-de-detail": {
+      "path": "docs/art/niveaux-de-detail.md",
+      "description": "Art : niveaux de détail"
+    },
+    "art-shaders": {
+      "path": "docs/art/shaders.md",
+      "description": "Art : shaders"
+    },
+    "art-squelettes": {
+      "path": "docs/art/squelettes.md",
+      "description": "Art : squelettes d'animation"
+    },
+    "art-textures": {
+      "path": "docs/art/textures.md",
+      "description": "Art : textures"
+    },
+    "audio-ambiances": {
+      "path": "docs/audio/ambiances.md",
+      "description": "Audio : ambiances"
+    },
+    "audio-compression-audio": {
+      "path": "docs/audio/compression-audio.md",
+      "description": "Audio : compression audio"
+    },
+    "audio-effets-sonores": {
+      "path": "docs/audio/effets-sonores.md",
+      "description": "Audio : effets sonores"
+    },
+    "audio-mixage": {
+      "path": "docs/audio/mixage.md",
+      "description": "Audio : mixage"
+    },
+    "audio-musique": {
+      "path": "docs/audio/musique.md",
+      "description": "Audio : musique"
+    },
+    "audio-pipeline": {
+      "path": "docs/audio/pipeline-audio.md",
+      "description": "Chaîne de production audio : formats, niveaux, budgets mémoire"
+    },
+    "audio-sons-interface": {
+      "path": "docs/audio/sons-interface.md",
+      "description": "Audio : sons d'interface"
+    },
+    "audio-spatialisation": {
+      "path": "docs/audio/spatialisation.md",
+      "description": "Audio : spatialisation"
+    },
+    "audio-voix": {
+      "path": "docs/audio/voix.md",
+      "description": "Audio : voix"
+    },
+    "ui-accessibilite": {
+      "path": "docs/client/accessibilite.md",
+      "description": "Interface client : accessibilité"
+    },
+    "ui-amis-ui": {
+      "path": "docs/client/amis-ui.md",
+      "description": "Interface client : liste d'amis"
+    },
+    "ui-boutique-ui": {
+      "path": "docs/client/boutique-ui.md",
+      "description": "Interface client : écran boutique"
+    },
+    "ui-chat-ui": {
+      "path": "docs/client/chat-ui.md",
+      "description": "Interface client : fenêtre de discussion"
+    },
+    "ui-clavier-souris": {
+      "path": "docs/client/clavier-souris.md",
+      "description": "Interface client : commandes au clavier et à la souris"
+    },
+    "ui-couleurs": {
+      "path": "docs/client/couleurs.md",
+      "description": "Interface client : couleurs d'interface"
+    },
+    "ui-ecran-chargement": {
+      "path": "docs/client/ecran-chargement.md",
+      "description": "Interface client : écran de chargement"
+    },
+    "ui-file-attente-ui": {
+      "path": "docs/client/file-attente-ui.md",
+      "description": "Interface client : écran de file d'attente"
+    },
+    "ui-fin-de-partie": {
+      "path": "docs/client/fin-de-partie.md",
+      "description": "Interface client : écran de fin de partie"
+    },
+    "ui-hud": {
+      "path": "docs/client/hud.md",
+      "description": "Interface client : affichage tête haute"
+    },
+    "ui-icones": {
+      "path": "docs/client/icones.md",
+      "description": "Interface client : iconographie"
+    },
+    "ui-inventaire-ui": {
+      "path": "docs/client/inventaire-ui.md",
+      "description": "Interface client : écran inventaire"
+    },
+    "ui-manette": {
+      "path": "docs/client/manette.md",
+      "description": "Interface client : commandes à la manette"
+    },
+    "ui-menu-principal": {
+      "path": "docs/client/menu-principal.md",
+      "description": "Interface client : menu principal"
+    },
+    "ui-notifications-ui": {
+      "path": "docs/client/notifications-ui.md",
+      "description": "Interface client : centre de notifications"
+    },
+    "ui-parametres": {
+      "path": "docs/client/parametres.md",
+      "description": "Interface client : paramètres"
+    },
+    "ui-polices": {
+      "path": "docs/client/polices.md",
+      "description": "Interface client : typographie"
+    },
+    "ui-profil-ui": {
+      "path": "docs/client/profil-ui.md",
+      "description": "Interface client : écran profil"
+    },
+    "ui-reconnexion": {
+      "path": "docs/client/reconnexion.md",
+      "description": "Interface client : reconnexion"
+    },
+    "ui-rediffusions-ui": {
+      "path": "docs/client/rediffusions-ui.md",
+      "description": "Interface client : lecteur de rediffusions"
+    },
+    "ui-selection-personnage": {
+      "path": "docs/client/selection-personnage.md",
+      "description": "Interface client : sélection du personnage"
+    },
+    "ui-spectateur-ui": {
+      "path": "docs/client/spectateur-ui.md",
+      "description": "Interface client : mode spectateur"
+    },
+    "ui-tutoriel-ui": {
+      "path": "docs/client/tutoriel-ui.md",
+      "description": "Interface client : bulles du tutoriel"
+    },
+    "client-ui": {
+      "path": "docs/client/ui-guidelines.md",
+      "description": "Lignes directrices d'interface du client de jeu"
+    },
+    "ui-vote-arene": {
+      "path": "docs/client/vote-arene.md",
+      "description": "Interface client : vote d'arène"
+    },
+    "data-ab-testing": {
+      "path": "docs/data/ab-testing.md",
+      "description": "Données : tests A/B"
+    },
+    "data-analytics": {
+      "path": "docs/data/analytique.md",
+      "description": "Chaîne analytique : export quotidien vers l'entrepôt, conservation des événements bruts"
+    },
+    "data-dictionnaire-evenements": {
+      "path": "docs/data/dictionnaire-evenements.md",
+      "description": "Données : dictionnaire des événements"
+    },
+    "data-privacy": {
+      "path": "docs/data/donnees-personnelles.md",
+      "description": "RGPD : pseudonyme et player_id, suppression de compte, délais"
+    },
+    "db-mariadb": {
+      "path": "docs/data/mariadb.md",
+      "description": "MariaDB : isolation, durée des transactions, ordre de verrouillage, migrations Flyway"
+    },
+    "data-previsions-charge": {
+      "path": "docs/data/previsions-charge.md",
+      "description": "Données : prévisions de fréquentation"
+    },
+    "data-qualite-donnees": {
+      "path": "docs/data/qualite-donnees.md",
+      "description": "Données : qualité des données"
+    },
+    "cache-redis": {
+      "path": "docs/data/redis.md",
+      "description": "Redis : cache uniquement, TTL, nommage des clés, invalidation, exception pour les classements"
+    },
+    "data-retention-joueurs": {
+      "path": "docs/data/retention-joueurs.md",
+      "description": "Données : rétention des joueurs (taux de retour)"
+    },
+    "schema-friends": {
+      "path": "docs/data/schemas/amis.md",
+      "description": "Schéma friends : tables, index, purge"
+    },
+    "schema-support": {
+      "path": "docs/data/schemas/assistance.md",
+      "description": "Schéma support : tables, index, purge"
+    },
+    "schema-chat": {
+      "path": "docs/data/schemas/chat.md",
+      "description": "Schéma chat : tables, index, purge"
+    },
+    "schema-config": {
+      "path": "docs/data/schemas/configuration.md",
+      "description": "Schéma config : tables, index, purge"
+    },
+    "schema-mail": {
+      "path": "docs/data/schemas/courrier.md",
+      "description": "Schéma mail : tables, index, purge"
+    },
+    "schema-fleet": {
+      "path": "docs/data/schemas/flotte.md",
+      "description": "Schéma fleet : tables, index, purge"
+    },
+    "schema-parties": {
+      "path": "docs/data/schemas/groupes.md",
+      "description": "Schéma parties : tables, index, purge"
+    },
+    "schema-guilds": {
+      "path": "docs/data/schemas/guildes.md",
+      "description": "Schéma guilds : tables, index, purge"
+    },
+    "schema-bots": {
+      "path": "docs/data/schemas/joueurs-artificiels.md",
+      "description": "Schéma bots : tables, index, purge"
+    },
+    "schema-l10n": {
+      "path": "docs/data/schemas/localisation.md",
+      "description": "Schéma l10n : tables, index, purge"
+    },
+    "schema-patcher": {
+      "path": "docs/data/schemas/mises-a-jour.md",
+      "description": "Schéma patcher : tables, index, purge"
+    },
+    "schema-moderation": {
+      "path": "docs/data/schemas/moderation.md",
+      "description": "Schéma moderation : tables, index, purge"
+    },
+    "schema-payments": {
+      "path": "docs/data/schemas/paiements.md",
+      "description": "Schéma payments : tables, index, purge"
+    },
+    "schema-referrals": {
+      "path": "docs/data/schemas/parrainage.md",
+      "description": "Schéma referrals : tables, index, purge"
+    },
+    "schema-crashes": {
+      "path": "docs/data/schemas/plantages.md",
+      "description": "Schéma crashes : tables, index, purge"
+    },
+    "schema-wallet": {
+      "path": "docs/data/schemas/portefeuille.md",
+      "description": "Schéma wallet : tables, index, purge"
+    },
+    "schema-presence": {
+      "path": "docs/data/schemas/presence.md",
+      "description": "Schéma presence : tables, index, purge"
+    },
+    "schema-quests": {
+      "path": "docs/data/schemas/quetes.md",
+      "description": "Schéma quests : tables, index, purge"
+    },
+    "schema-replays": {
+      "path": "docs/data/schemas/rediffusions.md",
+      "description": "Schéma replays : tables, index, purge"
+    },
+    "schema-regions": {
+      "path": "docs/data/schemas/regions.md",
+      "description": "Schéma regions : tables, index, purge"
+    },
+    "schema-maps": {
+      "path": "docs/data/schemas/rotation-arenes.md",
+      "description": "Schéma maps : tables, index, purge"
+    },
+    "schema-surveys": {
+      "path": "docs/data/schemas/sondages.md",
+      "description": "Schéma surveys : tables, index, purge"
+    },
+    "schema-spectator": {
+      "path": "docs/data/schemas/spectateur.md",
+      "description": "Schéma spectator : tables, index, purge"
+    },
+    "schema-achievements": {
+      "path": "docs/data/schemas/succes.md",
+      "description": "Schéma achievements : tables, index, purge"
+    },
+    "schema-telemetry": {
+      "path": "docs/data/schemas/telemetrie.md",
+      "description": "Schéma telemetry : tables, index, purge"
+    },
+    "schema-tutorial": {
+      "path": "docs/data/schemas/tutoriel.md",
+      "description": "Schéma tutorial : tables, index, purge"
+    },
+    "schema-voice": {
+      "path": "docs/data/schemas/voix.md",
+      "description": "Schéma voice : tables, index, purge"
+    },
+    "data-segmentation": {
+      "path": "docs/data/segmentation.md",
+      "description": "Données : segmentation des joueurs"
+    },
+    "data-tableaux-produit": {
+      "path": "docs/data/tableaux-produit.md",
+      "description": "Données : tableaux de bord produit"
+    },
+    "team-conventions-commits": {
+      "path": "docs/equipe/conventions-commits.md",
+      "description": "Équipe : conventions de commit"
+    },
+    "team-definition-de-fini": {
+      "path": "docs/equipe/definition-de-fini.md",
+      "description": "Équipe : définition de « fini »"
+    },
+    "team-estimation": {
+      "path": "docs/equipe/estimation.md",
+      "description": "Équipe : estimation"
+    },
+    "team-formation": {
+      "path": "docs/equipe/formation.md",
+      "description": "Équipe : formation"
+    },
+    "team-glossaire": {
+      "path": "docs/equipe/glossaire.md",
+      "description": "Équipe : glossaire"
+    },
+    "team-materiel": {
+      "path": "docs/equipe/materiel.md",
+      "description": "Équipe : matériel"
+    },
+    "team-onboarding": {
+      "path": "docs/equipe/onboarding.md",
+      "description": "Arrivée dans l'équipe : accès, environnement local, canaux"
+    },
+    "team-retrospectives": {
+      "path": "docs/equipe/retrospectives.md",
+      "description": "Équipe : rétrospectives"
+    },
+    "team-revue-de-code": {
+      "path": "docs/equipe/revue-de-code.md",
+      "description": "Équipe : revue de code"
+    },
+    "team-rituels": {
+      "path": "docs/equipe/rituels.md",
+      "description": "Équipe : rituels d'équipe"
+    },
+    "team-teletravail": {
+      "path": "docs/equipe/teletravail.md",
+      "description": "Équipe : télétravail"
+    },
+    "arena-canopee": {
+      "path": "docs/gameplay/arenes/canopee.md",
+      "description": "Arène Canopée : dimensions, apparitions, éléments"
+    },
+    "arena-citerne": {
+      "path": "docs/gameplay/arenes/citerne.md",
+      "description": "Arène Citerne : dimensions, apparitions, éléments"
+    },
+    "arena-epave": {
+      "path": "docs/gameplay/arenes/epave.md",
+      "description": "Arène Épave du Meridian : dimensions, apparitions, éléments"
+    },
+    "arena-forge": {
+      "path": "docs/gameplay/arenes/forge.md",
+      "description": "Arène Forge d'Halcyon : dimensions, apparitions, éléments"
+    },
+    "arena-jardins": {
+      "path": "docs/gameplay/arenes/jardins.md",
+      "description": "Arène Jardins suspendus : dimensions, apparitions, éléments"
+    },
+    "arena-observatoire": {
+      "path": "docs/gameplay/arenes/observatoire.md",
+      "description": "Arène Observatoire : dimensions, apparitions, éléments"
+    },
+    "arena-quai-7": {
+      "path": "docs/gameplay/arenes/quai-7.md",
+      "description": "Arène Quai 7 : dimensions, apparitions, éléments"
+    },
+    "arena-reacteur": {
+      "path": "docs/gameplay/arenes/reacteur.md",
+      "description": "Arène Réacteur : dimensions, apparitions, éléments"
+    },
+    "mode-capture": {
+      "path": "docs/gameplay/modes/capture.md",
+      "description": "Mode Capture : règles, durée, effectifs"
+    },
+    "mode-domination": {
+      "path": "docs/gameplay/modes/domination.md",
+      "description": "Mode Domination : règles, durée, effectifs"
+    },
+    "mode-duel": {
+      "path": "docs/gameplay/modes/duel.md",
+      "description": "Mode Duel : règles, durée, effectifs"
+    },
+    "mode-entrainement": {
+      "path": "docs/gameplay/modes/entrainement.md",
+      "description": "Mode Entraînement : règles, durée, effectifs"
+    },
+    "mode-escouade": {
+      "path": "docs/gameplay/modes/escouade.md",
+      "description": "Mode Escouade : règles, durée, effectifs"
+    },
+    "mode-survie": {
+      "path": "docs/gameplay/modes/survie.md",
+      "description": "Mode Survie : règles, durée, effectifs"
+    },
+    "hero-brisa": {
+      "path": "docs/gameplay/personnages/brisa.md",
+      "description": "Personnage Brisa : rôle, statistiques, compétence"
+    },
+    "hero-ilya": {
+      "path": "docs/gameplay/personnages/ilya.md",
+      "description": "Personnage Ilya : rôle, statistiques, compétence"
+    },
+    "hero-kael": {
+      "path": "docs/gameplay/personnages/kael.md",
+      "description": "Personnage Kael : rôle, statistiques, compétence"
+    },
+    "hero-lumen": {
+      "path": "docs/gameplay/personnages/lumen.md",
+      "description": "Personnage Lumen : rôle, statistiques, compétence"
+    },
+    "hero-marek": {
+      "path": "docs/gameplay/personnages/marek.md",
+      "description": "Personnage Marek : rôle, statistiques, compétence"
+    },
+    "hero-nox": {
+      "path": "docs/gameplay/personnages/nox.md",
+      "description": "Personnage Nox : rôle, statistiques, compétence"
+    },
+    "hero-onyx": {
+      "path": "docs/gameplay/personnages/onyx.md",
+      "description": "Personnage Onyx : rôle, statistiques, compétence"
+    },
+    "hero-sable": {
+      "path": "docs/gameplay/personnages/sable.md",
+      "description": "Personnage Sable : rôle, statistiques, compétence"
+    },
+    "hero-thorne": {
+      "path": "docs/gameplay/personnages/thorne.md",
+      "description": "Personnage Thorne : rôle, statistiques, compétence"
+    },
+    "hero-vesper": {
+      "path": "docs/gameplay/personnages/vesper.md",
+      "description": "Personnage Vesper : rôle, statistiques, compétence"
+    },
+    "legal-age-minimum": {
+      "path": "docs/juridique/age-minimum.md",
+      "description": "Juridique : âge minimum"
+    },
+    "legal-conditions-utilisation": {
+      "path": "docs/juridique/conditions-utilisation.md",
+      "description": "Juridique : conditions d'utilisation"
+    },
+    "legal-contrats-partenaires": {
+      "path": "docs/juridique/contrats-partenaires.md",
+      "description": "Juridique : contrats partenaires"
+    },
+    "legal-licences-tierces": {
+      "path": "docs/juridique/licences-tierces.md",
+      "description": "Juridique : licences tierces"
+    },
+    "legal-marques": {
+      "path": "docs/juridique/marques.md",
+      "description": "Juridique : marques"
+    },
+    "legal-propriete-intellectuelle": {
+      "path": "docs/juridique/propriete-intellectuelle.md",
+      "description": "Juridique : propriété intellectuelle"
+    },
+    "legacy-arch-2021": {
+      "path": "docs/legacy/architecture-2021.md",
+      "description": "OBSOLÈTE : architecture de 2021, conservée pour l'historique uniquement"
+    },
+    "legacy-chat-irc": {
+      "path": "docs/legacy/chat-irc.md",
+      "description": "OBSOLÈTE : ancien chat IRC, pour l'historique"
+    },
+    "legacy-matchmaking-2020": {
+      "path": "docs/legacy/matchmaking-2020.md",
+      "description": "OBSOLÈTE : ancien matchmaking, pour l'historique"
+    },
+    "legacy-serveurs-physiques": {
+      "path": "docs/legacy/serveurs-physiques.md",
+      "description": "OBSOLÈTE : serveurs physiques, pour l'historique"
+    },
+    "ops-acces-production": {
+      "path": "docs/ops/acces-production.md",
+      "description": "Exploitation : accès à la production"
+    },
+    "ops-oncall": {
+      "path": "docs/ops/astreinte.md",
+      "description": "Astreinte : rotation, délais de prise en charge, post-mortem"
+    },
+    "ops-capacite": {
+      "path": "docs/ops/capacite.md",
+      "description": "Exploitation : planification de capacité"
+    },
+    "ops-cdn": {
+      "path": "docs/ops/cdn.md",
+      "description": "Exploitation : réseau de diffusion de contenu"
+    },
+    "ops-certificats": {
+      "path": "docs/ops/certificats.md",
+      "description": "Exploitation : certificats TLS"
+    },
+    "ops-couts": {
+      "path": "docs/ops/couts.md",
+      "description": "Exploitation : suivi des coûts"
+    },
+    "ops-deploy": {
+      "path": "docs/ops/deploiement.md",
+      "description": "Déploiement blue/green, migrations rétrocompatibles, drapeaux, fenêtres de mise en production"
+    },
+    "ops-dns": {
+      "path": "docs/ops/dns.md",
+      "description": "Exploitation : dNS"
+    },
+    "ops-environnements": {
+      "path": "docs/ops/environnements.md",
+      "description": "Exploitation : environnements"
+    },
+    "ops-journaux": {
+      "path": "docs/ops/journaux.md",
+      "description": "Exploitation : collecte des journaux"
+    },
+    "ops-kubernetes": {
+      "path": "docs/ops/kubernetes.md",
+      "description": "Exploitation : grappes Kubernetes"
+    },
+    "ops-observability": {
+      "path": "docs/ops/observabilite.md",
+      "description": "Observabilité : objectif de latence, métriques, journaux, alertes"
+    },
+    "ops-pare-feu": {
+      "path": "docs/ops/pare-feu.md",
+      "description": "Exploitation : pare-feu"
+    },
+    "ops-reseau": {
+      "path": "docs/ops/reseau.md",
+      "description": "Exploitation : réseau"
+    },
+    "runbook-friends": {
+      "path": "docs/ops/runbooks/amis.md",
+      "description": "Runbook friend-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-support": {
+      "path": "docs/ops/runbooks/assistance.md",
+      "description": "Runbook support-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-chat": {
+      "path": "docs/ops/runbooks/chat.md",
+      "description": "Runbook chat-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-config": {
+      "path": "docs/ops/runbooks/configuration.md",
+      "description": "Runbook config-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-mail": {
+      "path": "docs/ops/runbooks/courrier.md",
+      "description": "Runbook mail-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-fleet": {
+      "path": "docs/ops/runbooks/flotte.md",
+      "description": "Runbook fleet-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-parties": {
+      "path": "docs/ops/runbooks/groupes.md",
+      "description": "Runbook party-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-guilds": {
+      "path": "docs/ops/runbooks/guildes.md",
+      "description": "Runbook guild-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-bots": {
+      "path": "docs/ops/runbooks/joueurs-artificiels.md",
+      "description": "Runbook bot-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-l10n": {
+      "path": "docs/ops/runbooks/localisation.md",
+      "description": "Runbook l10n-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-patcher": {
+      "path": "docs/ops/runbooks/mises-a-jour.md",
+      "description": "Runbook patch-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-moderation": {
+      "path": "docs/ops/runbooks/moderation.md",
+      "description": "Runbook moderation-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-payments": {
+      "path": "docs/ops/runbooks/paiements.md",
+      "description": "Runbook payment-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-referrals": {
+      "path": "docs/ops/runbooks/parrainage.md",
+      "description": "Runbook referral-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-crashes": {
+      "path": "docs/ops/runbooks/plantages.md",
+      "description": "Runbook crash-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-wallet": {
+      "path": "docs/ops/runbooks/portefeuille.md",
+      "description": "Runbook wallet-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-presence": {
+      "path": "docs/ops/runbooks/presence.md",
+      "description": "Runbook presence-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-quests": {
+      "path": "docs/ops/runbooks/quetes.md",
+      "description": "Runbook quest-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-replays": {
+      "path": "docs/ops/runbooks/rediffusions.md",
+      "description": "Runbook replay-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-regions": {
+      "path": "docs/ops/runbooks/regions.md",
+      "description": "Runbook region-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-maps": {
+      "path": "docs/ops/runbooks/rotation-arenes.md",
+      "description": "Runbook map-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-surveys": {
+      "path": "docs/ops/runbooks/sondages.md",
+      "description": "Runbook survey-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-spectator": {
+      "path": "docs/ops/runbooks/spectateur.md",
+      "description": "Runbook spectator-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-achievements": {
+      "path": "docs/ops/runbooks/succes.md",
+      "description": "Runbook achievement-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-telemetry": {
+      "path": "docs/ops/runbooks/telemetrie.md",
+      "description": "Runbook telemetry-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-tutorial": {
+      "path": "docs/ops/runbooks/tutoriel.md",
+      "description": "Runbook tutorial-svc : alertes, seuils, redémarrage"
+    },
+    "runbook-voice": {
+      "path": "docs/ops/runbooks/voix.md",
+      "description": "Runbook voice-svc : alertes, seuils, redémarrage"
+    },
+    "ops-backup": {
+      "path": "docs/ops/sauvegardes.md",
+      "description": "Sauvegardes MariaDB : fréquence, conservation, tests de restauration"
+    },
+    "ops-secrets": {
+      "path": "docs/ops/secrets.md",
+      "description": "Exploitation : rotation des secrets"
+    },
+    "ops-stockage-objets": {
+      "path": "docs/ops/stockage-objets.md",
+      "description": "Exploitation : stockage objet"
+    },
+    "ops-supervision": {
+      "path": "docs/ops/supervision.md",
+      "description": "Exploitation : supervision"
+    },
+    "tool-bac-a-sable": {
+      "path": "docs/outils/bac-a-sable.md",
+      "description": "Outil : bac à sable local"
+    },
+    "tool-build-client": {
+      "path": "docs/outils/build-client.md",
+      "description": "Outil : construction du client"
+    },
+    "tool-build-serveur": {
+      "path": "docs/outils/build-serveur.md",
+      "description": "Outil : construction des serveurs de jeu"
+    },
+    "tool-console-admin": {
+      "path": "docs/outils/console-admin.md",
+      "description": "Outil : console d'administration"
+    },
+    "tool-debug-reseau": {
+      "path": "docs/outils/debug-reseau.md",
+      "description": "Outil : débogage réseau"
+    },
+    "tool-generateur-code": {
+      "path": "docs/outils/generateur-code.md",
+      "description": "Outil : générateur de code"
+    },
+    "tool-images-docker": {
+      "path": "docs/outils/images-docker.md",
+      "description": "Outil : images Docker"
+    },
+    "tool-integration-continue": {
+      "path": "docs/outils/integration-continue.md",
+      "description": "Outil : intégration continue"
+    },
+    "tool-linter": {
+      "path": "docs/outils/linter.md",
+      "description": "Outil : analyse statique"
+    },
+    "tool-plugins-editeur": {
+      "path": "docs/outils/plugins-editeur.md",
+      "description": "Outil : extensions de l'éditeur"
+    },
+    "tool-profilage": {
+      "path": "docs/outils/profilage.md",
+      "description": "Outil : profilage"
+    },
+    "tool-scripts-donnees": {
+      "path": "docs/outils/scripts-donnees.md",
+      "description": "Outil : scripts de données"
+    },
+    "qa-beta-fermee": {
+      "path": "docs/qualite/beta-fermee.md",
+      "description": "Qualité : bêta fermée"
+    },
+    "qa-certification-consoles": {
+      "path": "docs/qualite/certification-consoles.md",
+      "description": "Qualité : certification consoles"
+    },
+    "qa-compatibilite-materiel": {
+      "path": "docs/qualite/compatibilite-materiel.md",
+      "description": "Qualité : compatibilité matérielle"
+    },
+    "qa-performance-client": {
+      "path": "docs/qualite/performance-client.md",
+      "description": "Qualité : performance du client"
+    },
+    "qa-plan-test-client": {
+      "path": "docs/qualite/plan-test-client.md",
+      "description": "Qualité : plan de test du client"
+    },
+    "qa-regression-visuelle": {
+      "path": "docs/qualite/regression-visuelle.md",
+      "description": "Qualité : régression visuelle"
+    },
+    "qa-reseau-degrade": {
+      "path": "docs/qualite/reseau-degrade.md",
+      "description": "Qualité : tests en réseau dégradé"
+    },
+    "qa-tests-localisation": {
+      "path": "docs/qualite/tests-localisation.md",
+      "description": "Qualité : tests de localisation"
+    },
+    "qa-testing": {
+      "path": "docs/qualite/tests.md",
+      "description": "Exigences de test : intégration, contrat, charge, couverture, concurrence"
+    },
+    "qa-triage-anomalies": {
+      "path": "docs/qualite/triage-anomalies.md",
+      "description": "Qualité : triage des anomalies"
+    },
+    "sec-anticheat": {
+      "path": "docs/securite/anti-triche.md",
+      "description": "Économie et anti-triche : autorité du backend, audit des transferts, plafonds"
+    },
+    "sec-chiffrement": {
+      "path": "docs/securite/chiffrement.md",
+      "description": "Sécurité : chiffrement"
+    },
+    "sec-comptes-admin": {
+      "path": "docs/securite/comptes-admin.md",
+      "description": "Sécurité : comptes d'administration"
+    },
+    "sec-durcissement": {
+      "path": "docs/securite/durcissement.md",
+      "description": "Sécurité : durcissement des serveurs"
+    },
+    "sec-incident-securite": {
+      "path": "docs/securite/incident-securite.md",
+      "description": "Sécurité : réponse à un incident de sécurité"
+    },
+    "sec-mots-de-passe": {
+      "path": "docs/securite/mots-de-passe.md",
+      "description": "Sécurité : mots de passe"
+    },
+    "sec-tests-intrusion": {
+      "path": "docs/securite/tests-intrusion.md",
+      "description": "Sécurité : tests d'intrusion"
+    },
+    "sec-vulnerabilites": {
+      "path": "docs/securite/vulnerabilites.md",
+      "description": "Sécurité : gestion des vulnérabilités"
+    },
+    "svc-friends": {
+      "path": "docs/services/amis.md",
+      "description": "Fiche friend-svc : amis"
+    },
+    "svc-support": {
+      "path": "docs/services/assistance.md",
+      "description": "Fiche support-svc : assistance"
+    },
+    "svc-shop": {
+      "path": "docs/services/boutique.md",
+      "description": "Fiche shop-svc : achats en monnaie virtuelle, remboursements"
+    },
+    "svc-chat": {
+      "path": "docs/services/chat.md",
+      "description": "Fiche chat-svc : chat"
+    },
+    "svc-config": {
+      "path": "docs/services/configuration.md",
+      "description": "Fiche config-svc : configuration"
+    },
+    "svc-mail": {
+      "path": "docs/services/courrier.md",
+      "description": "Fiche mail-svc : courrier"
+    },
+    "svc-fleet": {
+      "path": "docs/services/flotte.md",
+      "description": "Fiche fleet-svc : flotte"
+    },
+    "svc-parties": {
+      "path": "docs/services/groupes.md",
+      "description": "Fiche party-svc : groupes"
+    },
+    "svc-guilds": {
+      "path": "docs/services/guildes.md",
+      "description": "Fiche guild-svc : guildes"
+    },
+    "svc-inventory": {
+      "path": "docs/services/inventaire.md",
+      "description": "Fiche inventory-svc : tables, invariants, API existante, cache d'inventaire, événements"
+    },
+    "svc-bots": {
+      "path": "docs/services/joueurs-artificiels.md",
+      "description": "Fiche bot-svc : joueurs artificiels"
+    },
+    "svc-l10n": {
+      "path": "docs/services/localisation.md",
+      "description": "Fiche l10n-svc : localisation"
+    },
+    "svc-match": {
+      "path": "docs/services/matchmaking.md",
+      "description": "Fiche match-svc : parties, résultats, événement match.finished, volumétrie"
+    },
+    "svc-patcher": {
+      "path": "docs/services/mises-a-jour.md",
+      "description": "Fiche patch-svc : mises à jour"
+    },
+    "svc-moderation": {
+      "path": "docs/services/moderation.md",
+      "description": "Fiche moderation-svc : modération"
+    },
+    "svc-notify": {
+      "path": "docs/services/notifications.md",
+      "description": "Fiche notify-svc : notifications mobiles, quotas, plages horaires"
+    },
+    "svc-payments": {
+      "path": "docs/services/paiements.md",
+      "description": "Fiche payment-svc : paiements"
+    },
+    "svc-referrals": {
+      "path": "docs/services/parrainage.md",
+      "description": "Fiche referral-svc : parrainage"
+    },
+    "svc-crashes": {
+      "path": "docs/services/plantages.md",
+      "description": "Fiche crash-svc : plantages"
+    },
+    "svc-wallet": {
+      "path": "docs/services/portefeuille.md",
+      "description": "Fiche wallet-svc : portefeuille"
+    },
+    "svc-presence": {
+      "path": "docs/services/presence.md",
+      "description": "Fiche presence-svc : présence"
+    },
+    "svc-profile": {
+      "path": "docs/services/profil.md",
+      "description": "Fiche profile-svc : comptes, pseudonymes, événements profile.*"
+    },
+    "svc-quests": {
+      "path": "docs/services/quetes.md",
+      "description": "Fiche quest-svc : quêtes"
+    },
+    "svc-replays": {
+      "path": "docs/services/rediffusions.md",
+      "description": "Fiche replay-svc : rediffusions"
+    },
+    "svc-regions": {
+      "path": "docs/services/regions.md",
+      "description": "Fiche region-svc : régions"
+    },
+    "svc-maps": {
+      "path": "docs/services/rotation-arenes.md",
+      "description": "Fiche map-svc : rotation des arènes"
+    },
+    "svc-surveys": {
+      "path": "docs/services/sondages.md",
+      "description": "Fiche survey-svc : sondages"
+    },
+    "svc-spectator": {
+      "path": "docs/services/spectateur.md",
+      "description": "Fiche spectator-svc : spectateur"
+    },
+    "svc-achievements": {
+      "path": "docs/services/succes.md",
+      "description": "Fiche achievement-svc : succès"
+    },
+    "svc-telemetry": {
+      "path": "docs/services/telemetrie.md",
+      "description": "Fiche telemetry-svc : télémétrie"
+    },
+    "svc-tutorial": {
+      "path": "docs/services/tutoriel.md",
+      "description": "Fiche tutorial-svc : tutoriel"
+    },
+    "svc-voice": {
+      "path": "docs/services/voix.md",
+      "description": "Fiche voice-svc : voix"
+    }
+  },
+  "redirects": {
+    "art-pipeline": {
+      "sequence": "art-modelisation-personnages art-textures art-niveaux-de-detail art-export",
+      "description": "Chaîne de production graphique"
+    },
+    "audio-all": {
+      "sequence": "audio-pipeline audio-musique audio-effets-sonores audio-mixage",
+      "description": "Production et mixage audio"
+    },
+    "backend-change": {
+      "sequence": "arch-overview @core @data",
+      "description": "Contexte de base pour concevoir une évolution backend"
+    },
+    "build": {
+      "sequence": "tool-build-client tool-build-serveur tool-integration-continue tool-images-docker",
+      "description": "Construire et livrer les binaires"
+    },
+    "chat": {
+      "sequence": "svc-chat runbook-chat schema-chat",
+      "description": "Tout sur chat-svc : fiche, runbook, schéma"
+    },
+    "client-core": {
+      "sequence": "client-ui ui-hud ui-menu-principal ui-parametres ui-accessibilite",
+      "description": "Bases de l'interface du client"
+    },
+    "client-input": {
+      "sequence": "ui-manette ui-clavier-souris ui-accessibilite",
+      "description": "Commandes et accessibilité du client"
+    },
+    "core": {
+      "sequence": "backend-rules api-conventions",
+      "description": "Socle obligatoire pour tout changement backend"
+    },
+    "data": {
+      "sequence": "db-mariadb cache-redis adr-outbox",
+      "description": "Stockage et événements : MariaDB, Redis, outbox"
+    },
+    "fleet": {
+      "sequence": "svc-fleet runbook-fleet schema-fleet",
+      "description": "Tout sur fleet-svc : fiche, runbook, schéma"
+    },
+    "gameplay-modes": {
+      "sequence": "mode-duel mode-escouade mode-capture mode-domination mode-survie mode-entrainement",
+      "description": "Tous les modes de jeu"
+    },
+    "guilds": {
+      "sequence": "svc-guilds runbook-guilds schema-guilds",
+      "description": "Tout sur guild-svc : fiche, runbook, schéma"
+    },
+    "infra": {
+      "sequence": "ops-kubernetes ops-reseau ops-dns ops-certificats",
+      "description": "Infrastructure d'hébergement"
+    },
+    "inventory": {
+      "sequence": "svc-inventory @core sec-anticheat",
+      "description": "Travailler sur le service inventaire"
+    },
+    "legal": {
+      "sequence": "legal-conditions-utilisation legal-licences-tierces legal-age-minimum legal-marques legal-contrats-partenaires legal-propriete-intellectuelle",
+      "description": "Documents juridiques"
+    },
+    "moderation": {
+      "sequence": "svc-moderation runbook-moderation schema-moderation",
+      "description": "Tout sur moderation-svc : fiche, runbook, schéma"
+    },
+    "newcomer": {
+      "sequence": "team-onboarding arch-overview backend-rules",
+      "description": "Parcours de lecture d'un nouvel arrivant"
+    },
+    "payments": {
+      "sequence": "svc-payments runbook-payments schema-payments",
+      "description": "Tout sur payment-svc : fiche, runbook, schéma"
+    },
+    "qa-client": {
+      "sequence": "qa-plan-test-client qa-compatibilite-materiel qa-performance-client",
+      "description": "Recette du client de jeu"
+    },
+    "release": {
+      "sequence": "qa-testing ops-deploy ops-observability",
+      "description": "Ce qu'exige une mise en production : tests, déploiement, observabilité"
+    },
+    "replays": {
+      "sequence": "svc-replays runbook-replays schema-replays",
+      "description": "Tout sur replay-svc : fiche, runbook, schéma"
+    },
+    "security": {
+      "sequence": "api-auth sec-anticheat data-privacy",
+      "description": "Authentification, anti-triche et données personnelles"
+    },
+    "security-ops": {
+      "sequence": "sec-vulnerabilites sec-durcissement sec-comptes-admin ops-secrets",
+      "description": "Sécurité de l'exploitation"
+    },
+    "telemetry": {
+      "sequence": "svc-telemetry runbook-telemetry schema-telemetry",
+      "description": "Tout sur telemetry-svc : fiche, runbook, schéma"
+    },
+    "wallet": {
+      "sequence": "svc-wallet runbook-wallet schema-wallet",
+      "description": "Tout sur wallet-svc : fiche, runbook, schéma"
+    }
+  }
+}

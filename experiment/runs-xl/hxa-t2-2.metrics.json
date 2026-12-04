@@ -1,0 +1,161 @@
+{
+  "run": "hxa-t2-2",
+  "is_error": false,
+  "model": [
+    "claude-sonnet-5-5"
+  ],
+  "api_requests": 8,
+  "tool_calls": 14,
+  "tool_calls_failed": 1,
+  "tool_calls_by_tool": {
+    "Glob": 1,
+    "Grep": 4,
+    "Read": 9
+  },
+  "documentation_bytes_received": 15670,
+  "tokens": {
+    "prompt_total": 81993,
+    "uncached_input": 16,
+    "cache_write": 9799,
+    "cache_read": 72178,
+    "output": 4171,
+    "context_first_request": 5405,
+    "context_last_request": 15204,
+    "context_growth": 9799
+  },
+  "cost_usd": 0.08815579999999999,
+  "duration_s": 28.8,
+  "access_violations": [],
+  "calls": [
+    {
+      "tool": "Glob",
+      "input": {
+        "pattern": "**/*.md",
+        "path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs"
+      },
+      "bytes": 3003,
+      "error": false
+    },
+    {
+      "tool": "Grep",
+      "input": {
+        "pattern": "classement|leaderboard|saison|résultats? de partie",
+        "path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs",
+        "-i": true,
+        "output_mode": "count"
+      },
+      "bytes": 61,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\architecture\\vue-ensemble.md"
+      },
+      "bytes": 1160,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\architecture\\regles-backend.md"
+      },
+      "bytes": 1085,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\data\\redis.md"
+      },
+      "bytes": 864,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\services\\matchmaking.md"
+      },
+      "bytes": 890,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\data\\mariadb.md"
+      },
+      "bytes": 918,
+      "error": false
+    },
+    {
+      "tool": "Grep",
+      "input": {
+        "pattern": "conserv|rétention|purge|archiv|nebula\\.events|rank",
+        "path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs",
+        "-i": true,
+        "output_mode": "content",
+        "glob": "{data/*.md,adr/*.md,ops/sauvegardes.md,api/*.md,legacy/*.md,services/{profil,inventaire,matchmaking}.md}",
+        "head_limit": 60
+      },
+      "bytes": 256,
+      "error": true
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\adr\\adr-007-outbox.md"
+      },
+      "bytes": 621,
+      "error": false
+    },
+    {
+      "tool": "Grep",
+      "input": {
+        "pattern": "conserv|rétention|purge|archiv|classement|saison",
+        "path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs",
+        "-i": true,
+        "output_mode": "content",
+        "glob": "{data/*.md,ops/sauvegardes.md,api/*.md,legacy/*.md,services/matchmaking.md,services/profil.md,adr/*.md}"
+      },
+      "bytes": 16,
+      "error": false
+    },
+    {
+      "tool": "Grep",
+      "input": {
+        "pattern": "conserv|rétention|purg|archiv",
+        "path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs",
+        "-i": true,
+        "output_mode": "content",
+        "glob": "*.md",
+        "head_limit": 60
+      },
+      "bytes": 5069,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\api\\conventions.md"
+      },
+      "bytes": 743,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\data\\donnees-personnelles.md"
+      },
+      "bytes": 608,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\classic\\docs\\api\\authentification.md"
+      },
+      "bytes": 632,
+      "error": false
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "run": "hxe-t1-1",
+  "is_error": false,
+  "model": [
+    "claude-sonnet-5-5"
+  ],
+  "api_requests": 3,
+  "tool_calls": 2,
+  "tool_calls_failed": 0,
+  "tool_calls_by_tool": {
+    "mcp__dcr__catalog": 1,
+    "mcp__dcr__resolve": 1
+  },
+  "documentation_bytes_received": 15539,
+  "tokens": {
+    "prompt_total": 21534,
+    "uncached_input": 6,
+    "cache_write": 8079,
+    "cache_read": 13449,
+    "output": 2856,
+    "context_first_request": 3731,
+    "context_last_request": 10669,
+    "context_growth": 6938
+  },
+  "cost_usd": 0.0622329,
+  "duration_s": 20.1,
+  "access_violations": [],
+  "calls": [
+    {
+      "tool": "mcp__dcr__catalog",
+      "input": {},
+      "bytes": 7573,
+      "error": false
+    },
+    {
+      "tool": "mcp__dcr__resolve",
+      "input": {
+        "sequence": "@inventory @data @release"
+      },
+      "bytes": 7966,
+      "error": false
+    }
+  ]
+}

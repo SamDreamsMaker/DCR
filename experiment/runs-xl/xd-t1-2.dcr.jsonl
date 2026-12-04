@@ -1,0 +1,9 @@
+{"ts": "2026-11-30T16:10:56.148+00:00", "op": "catalog", "status": "success", "duration_ms": 45.837, "bytes_returned": 7573, "groups": ""}
+{"ts": "2026-11-30T16:11:00.835+00:00", "op": "catalog", "status": "success", "duration_ms": 44.112, "bytes_returned": 1780, "groups": "architecture data securite"}
+{"ts": "2026-11-30T16:11:01.857+00:00", "op": "catalog", "status": "success", "duration_ms": 42.185, "bytes_returned": 1871, "groups": "services"}
+{"ts": "2026-11-30T16:11:06.169+00:00", "op": "resolve", "status": "success", "duration_ms": 3.819, "bytes_returned": 7315, "sequence": "@inventory @data arch-overview", "exclude": null, "files_loaded": 8, "duplicates_removed": 0}
+{"ts": "2026-11-30T16:11:10.965+00:00", "op": "catalog", "status": "success", "duration_ms": 39.579, "bytes_returned": 2279, "groups": "api adr"}
+{"ts": "2026-11-30T16:11:11.102+00:00", "op": "catalog", "status": "success", "duration_ms": 41.395, "bytes_returned": 710, "groups": "qualite"}
+{"ts": "2026-11-30T16:11:11.262+00:00", "op": "catalog", "status": "success", "duration_ms": 46.311, "bytes_returned": 1195, "groups": "ops"}
+{"ts": "2026-11-30T16:11:16.636+00:00", "op": "resolve", "status": "success", "duration_ms": 2.782, "bytes_returned": 3743, "sequence": "api-auth adr-schema-evenements @release adr-flags", "exclude": "@inventory @data arch-overview", "files_loaded": 6, "duplicates_removed": 0}
+{"ts": "2026-11-30T16:11:34.952+00:00", "op": "resolve", "status": "success", "duration_ms": 3.234, "bytes_returned": 768, "sequence": "svc-profile", "exclude": "@inventory @data arch-overview api-auth adr-schema-evenements @release adr-flags", "files_loaded": 1, "duplicates_removed": 0}

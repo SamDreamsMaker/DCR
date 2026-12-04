@@ -1,0 +1,1 @@
+{"mcpServers": {"dcr": {"command": "C:\\Program Files\\Python313\\python.exe", "args": ["-m", "dcr", "--root", "F:\\Experimental\\DCR\\examples\\nebula", "mcp"], "env": {"PYTHONPATH": "F:\\Experimental\\DCR"}}}}

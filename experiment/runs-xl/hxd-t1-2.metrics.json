@@ -1,0 +1,44 @@
+{
+  "run": "hxd-t1-2",
+  "is_error": false,
+  "model": [
+    "claude-sonnet-5-5"
+  ],
+  "api_requests": 3,
+  "tool_calls": 2,
+  "tool_calls_failed": 0,
+  "tool_calls_by_tool": {
+    "mcp__dcr__catalog": 1,
+    "mcp__dcr__resolve": 1
+  },
+  "documentation_bytes_received": 31367,
+  "tokens": {
+    "prompt_total": 34886,
+    "uncached_input": 6,
+    "cache_write": 14248,
+    "cache_read": 20632,
+    "output": 2883,
+    "context_first_request": 3731,
+    "context_last_request": 17979,
+    "context_growth": 14248
+  },
+  "cost_usd": 0.08789720000000001,
+  "duration_s": 19.5,
+  "access_violations": [],
+  "calls": [
+    {
+      "tool": "mcp__dcr__catalog",
+      "input": {},
+      "bytes": 20640,
+      "error": false
+    },
+    {
+      "tool": "mcp__dcr__resolve",
+      "input": {
+        "sequence": "@inventory @data @release api-auth adr-flags adr-schema-evenements data-dictionnaire-evenements"
+      },
+      "bytes": 10727,
+      "error": false
+    }
+  ]
+}

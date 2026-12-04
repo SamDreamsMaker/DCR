@@ -1,0 +1,160 @@
+{
+  "schema_version": 2,
+  "sources": [
+    "docs"
+  ],
+  "files": {
+    "arch-overview": {
+      "path": "docs/architecture/vue-ensemble.md",
+      "description": "Vue d'ensemble : composants du backend (gateway, services, MariaDB, Redis, outbox-relay) et flux nominal"
+    },
+    "backend-rules": {
+      "path": "docs/architecture/regles-backend.md",
+      "description": "Règles d'architecture impératives : accès aux données, un schéma par service, appels entre services, idempotence"
+    },
+    "db-mariadb": {
+      "path": "docs/data/mariadb.md",
+      "description": "MariaDB : isolation, durée des transactions, ordre de verrouillage, migrations Flyway"
+    },
+    "cache-redis": {
+      "path": "docs/data/redis.md",
+      "description": "Redis : cache uniquement, TTL, nommage des clés, invalidation, exception pour les classements"
+    },
+    "data-privacy": {
+      "path": "docs/data/donnees-personnelles.md",
+      "description": "RGPD : pseudonyme et player_id, suppression de compte, délais"
+    },
+    "data-analytics": {
+      "path": "docs/data/analytique.md",
+      "description": "Chaîne analytique : export quotidien vers l'entrepôt, conservation des événements bruts"
+    },
+    "api-conventions": {
+      "path": "docs/api/conventions.md",
+      "description": "Conventions d'API : versionnement, format d'erreur, pagination, limite de débit"
+    },
+    "api-auth": {
+      "path": "docs/api/authentification.md",
+      "description": "Authentification des serveurs de jeu : mTLS, jetons JWT, portées (scopes)"
+    },
+    "api-webhooks": {
+      "path": "docs/api/webhooks.md",
+      "description": "Webhooks sortants vers les partenaires tournois : signature, nouvelles tentatives"
+    },
+    "svc-inventory": {
+      "path": "docs/services/inventaire.md",
+      "description": "Fiche inventory-svc : tables, invariants, API existante, cache d'inventaire, événements"
+    },
+    "svc-profile": {
+      "path": "docs/services/profil.md",
+      "description": "Fiche profile-svc : comptes, pseudonymes, événements profile.*"
+    },
+    "svc-match": {
+      "path": "docs/services/matchmaking.md",
+      "description": "Fiche match-svc : parties, résultats, événement match.finished, volumétrie"
+    },
+    "svc-shop": {
+      "path": "docs/services/boutique.md",
+      "description": "Fiche shop-svc : achats en monnaie virtuelle, remboursements"
+    },
+    "svc-notify": {
+      "path": "docs/services/notifications.md",
+      "description": "Fiche notify-svc : notifications mobiles, quotas, plages horaires"
+    },
+    "ops-deploy": {
+      "path": "docs/ops/deploiement.md",
+      "description": "Déploiement blue/green, migrations rétrocompatibles, drapeaux, fenêtres de mise en production"
+    },
+    "ops-observability": {
+      "path": "docs/ops/observabilite.md",
+      "description": "Observabilité : objectif de latence, métriques, journaux, alertes"
+    },
+    "ops-backup": {
+      "path": "docs/ops/sauvegardes.md",
+      "description": "Sauvegardes MariaDB : fréquence, conservation, tests de restauration"
+    },
+    "ops-oncall": {
+      "path": "docs/ops/astreinte.md",
+      "description": "Astreinte : rotation, délais de prise en charge, post-mortem"
+    },
+    "qa-testing": {
+      "path": "docs/qualite/tests.md",
+      "description": "Exigences de test : intégration, contrat, charge, couverture, concurrence"
+    },
+    "sec-anticheat": {
+      "path": "docs/securite/anti-triche.md",
+      "description": "Économie et anti-triche : autorité du backend, audit des transferts, plafonds"
+    },
+    "adr-outbox": {
+      "path": "docs/adr/adr-007-outbox.md",
+      "description": "ADR-007 : outbox transactionnelle, publication des événements, garanties de livraison"
+    },
+    "adr-rest": {
+      "path": "docs/adr/adr-003-rest.md",
+      "description": "ADR-003 : choix de REST plutôt que gRPC pour les API des serveurs de jeu"
+    },
+    "adr-flags": {
+      "path": "docs/adr/adr-011-flagd.md",
+      "description": "ADR-011 : drapeaux de fonctionnalité avec flagd, nommage, durée de vie"
+    },
+    "legacy-arch-2021": {
+      "path": "docs/legacy/architecture-2021.md",
+      "description": "OBSOLÈTE : architecture de 2021, conservée pour l'historique uniquement"
+    },
+    "client-ui": {
+      "path": "docs/client/ui-guidelines.md",
+      "description": "Lignes directrices d'interface du client de jeu"
+    },
+    "audio-pipeline": {
+      "path": "docs/audio/pipeline-audio.md",
+      "description": "Chaîne de production audio : formats, niveaux, budgets mémoire"
+    },
+    "team-onboarding": {
+      "path": "docs/equipe/onboarding.md",
+      "description": "Arrivée dans l'équipe : accès, environnement local, canaux"
+    }
+  },
+  "groups": {
+    "adr": "Décisions d'architecture (ADR) : une décision par document",
+    "api": "Règles des API offertes aux serveurs de jeu : conventions, authentification et portées, webhooks",
+    "architecture": "Vue d'ensemble du backend et règles d'architecture impératives",
+    "audio": "Production audio",
+    "client": "Interface du client de jeu",
+    "data": "Stockage et données : MariaDB, Redis, données personnelles, analytique",
+    "equipe": "Fonctionnement de l'équipe",
+    "legacy": "Documents obsolètes, conservés pour l'historique",
+    "ops": "Exploitation : déploiement, observabilité, sauvegardes, astreinte",
+    "qualite": "Exigences de test",
+    "securite": "Anti-triche et économie",
+    "services": "Une fiche par service backend : rôle, données, API, événements"
+  },
+  "redirects": {
+    "core": {
+      "sequence": "backend-rules api-conventions",
+      "description": "Socle obligatoire pour tout changement backend"
+    },
+    "data": {
+      "sequence": "db-mariadb cache-redis adr-outbox",
+      "description": "Stockage et événements : MariaDB, Redis, outbox"
+    },
+    "backend-change": {
+      "sequence": "arch-overview @core @data",
+      "description": "Contexte de base pour concevoir une évolution backend"
+    },
+    "inventory": {
+      "sequence": "svc-inventory @core sec-anticheat",
+      "description": "Travailler sur le service inventaire"
+    },
+    "release": {
+      "sequence": "qa-testing ops-deploy ops-observability",
+      "description": "Ce qu'exige une mise en production : tests, déploiement, observabilité"
+    },
+    "security": {
+      "sequence": "api-auth sec-anticheat data-privacy",
+      "description": "Authentification, anti-triche et données personnelles"
+    },
+    "newcomer": {
+      "sequence": "team-onboarding arch-overview backend-rules",
+      "description": "Parcours de lecture d'un nouvel arrivant"
+    }
+  }
+}

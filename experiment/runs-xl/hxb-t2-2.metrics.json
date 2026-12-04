@@ -1,0 +1,153 @@
+{
+  "run": "hxb-t2-2",
+  "is_error": false,
+  "model": [
+    "claude-sonnet-5-5"
+  ],
+  "api_requests": 4,
+  "tool_calls": 15,
+  "tool_calls_failed": 0,
+  "tool_calls_by_tool": {
+    "Read": 14,
+    "Grep": 1
+  },
+  "documentation_bytes_received": 33233,
+  "tokens": {
+    "prompt_total": 64522,
+    "uncached_input": 8,
+    "cache_write": 17041,
+    "cache_read": 47473,
+    "output": 3735,
+    "context_first_request": 5435,
+    "context_last_request": 22476,
+    "context_growth": 17041
+  },
+  "cost_usd": 0.1102773,
+  "duration_s": 24.0,
+  "access_violations": [],
+  "calls": [
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\INDEX.md"
+      },
+      "bytes": 23255,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\docs/services/matchmaking.md"
+      },
+      "bytes": 890,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\docs/data/redis.md"
+      },
+      "bytes": 864,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\docs/architecture/regles-backend.md"
+      },
+      "bytes": 1085,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\docs/architecture/vue-ensemble.md"
+      },
+      "bytes": 1160,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\docs/data/mariadb.md"
+      },
+      "bytes": 918,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\docs/data/donnees-personnelles.md"
+      },
+      "bytes": 608,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\docs/adr/adr-007-outbox.md"
+      },
+      "bytes": 621,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\docs/ops/deploiement.md"
+      },
+      "bytes": 590,
+      "error": false
+    },
+    {
+      "tool": "Grep",
+      "input": {
+        "pattern": "saison|classement|leaderboard",
+        "path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\docs",
+        "-i": true,
+        "output_mode": "content"
+      },
+      "bytes": 240,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\docs/api/conventions.md"
+      },
+      "bytes": 743,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\docs/api/authentification.md"
+      },
+      "bytes": 632,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\docs/qualite/tests.md"
+      },
+      "bytes": 529,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\docs/ops/observabilite.md"
+      },
+      "bytes": 572,
+      "error": false
+    },
+    {
+      "tool": "Read",
+      "input": {
+        "file_path": "F:\\Experimental\\DCR\\experiment\\workspaces-xl\\index\\docs/adr/adr-011-flagd.md"
+      },
+      "bytes": 526,
+      "error": false
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "run": "hxd-t2-1",
+  "is_error": false,
+  "model": [
+    "claude-sonnet-5-5"
+  ],
+  "api_requests": 3,
+  "tool_calls": 2,
+  "tool_calls_failed": 0,
+  "tool_calls_by_tool": {
+    "mcp__dcr__catalog": 1,
+    "mcp__dcr__resolve": 1
+  },
+  "documentation_bytes_received": 32055,
+  "tokens": {
+    "prompt_total": 35229,
+    "uncached_input": 6,
+    "cache_write": 15689,
+    "cache_read": 19534,
+    "output": 3217,
+    "context_first_request": 3751,
+    "context_last_request": 18279,
+    "context_growth": 14528
+  },
+  "cost_usd": 0.0968914,
+  "duration_s": 21.9,
+  "access_violations": [],
+  "calls": [
+    {
+      "tool": "mcp__dcr__catalog",
+      "input": {},
+      "bytes": 20640,
+      "error": false
+    },
+    {
+      "tool": "mcp__dcr__resolve",
+      "input": {
+        "sequence": "@backend-change svc-match data-privacy adr-flux-evenements adr-schema-evenements ops-deploy qa-testing api-auth data-analytics ops-observability"
+      },
+      "bytes": 11415,
+      "error": false
+    }
+  ]
+}

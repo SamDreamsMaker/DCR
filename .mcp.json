@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "dcr": {
+      "command": "python",
+      "args": ["-m", "dcr", "--root", "examples/nebula", "mcp"],
+      "env": { "PYTHONPATH": "." }
+    }
+  }
+}

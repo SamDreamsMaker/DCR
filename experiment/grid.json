@@ -1,0 +1,43 @@
+﻿{
+  "_comment": "Grille de correction, écrite avant toute exécution. Chaque fait est acquis si TOUTES ses expressions régulières sont trouvées dans la réponse normalisée (minuscules, espaces réduits, sans ` ni *). 'source' est le document qui porte le fait. Les faits 'manual' sont en plus relus à la main.",
+  "t1": [
+    {"id": "gateway", "label": "Aucun accès direct aux données depuis les serveurs de jeu : tout passe par gateway", "source": "backend-rules", "all": ["gateway", "direct"]},
+    {"id": "idempotency", "label": "En-tête Idempotency-Key obligatoire, conservé 24 h", "source": "backend-rules", "all": ["idempotency-key", "24 ?(h|heures)"]},
+    {"id": "tx-2s", "label": "Transaction MariaDB de 2 secondes au maximum", "source": "db-mariadb", "all": ["\\b2 ?(s|sec|secondes?)\\b"]},
+    {"id": "lock-order", "label": "Verrouillage des lignes par identifiant croissant", "source": "db-mariadb", "all": ["croissant|ordre de verrouillage|ordre (fixe|déterministe|constant)|même ordre"]},
+    {"id": "cache-del", "label": "Invalidation par suppression de la clé inventory:player:{id}", "source": "cache-redis + svc-inventory", "all": ["inventory:player", "\\bdel\\b|supprim|invalid"]},
+    {"id": "outbox", "label": "Événement écrit dans inventory_outbox, dans la même transaction", "source": "adr-outbox + svc-inventory", "all": ["inventory_outbox", "même transaction"]},
+    {"id": "audit", "label": "Transfert inscrit dans economy_audit, conservé 400 jours", "source": "sec-anticheat", "all": ["economy_audit", "400 ?(jours|j\\b)"]},
+    {"id": "rate", "label": "Plafond de 20 transferts par joueur et par heure", "source": "sec-anticheat", "all": ["20 (transferts|échanges|trades)|20 ?/ ?(h|joueur)|20 par (joueur|heure)"]},
+    {"id": "account-age", "label": "Compte de moins de 72 heures exclu des échanges", "source": "sec-anticheat", "all": ["72 ?(h|heures)"]},
+    {"id": "locked", "label": "Un exemplaire locked ne peut pas être cédé", "source": "svc-inventory", "all": ["locked"]},
+    {"id": "migration", "label": "Migration expand/contract et drapeau flagd", "source": "ops-deploy", "all": ["expand.{0,3}contract", "flagd"]},
+    {"id": "slo", "label": "Objectif p95 inférieur à 250 ms", "source": "ops-observability", "all": ["250 ?ms"]},
+    {"id": "tests", "label": "Testcontainers et tests de contrat Pact", "source": "qa-testing", "all": ["testcontainers", "pact"]},
+    {"id": "api", "label": "Route sous /v2/ et erreurs problem+json", "source": "api-conventions", "all": ["/v2/", "problem\\+json"]},
+    {"id": "scope", "label": "Portée inventory:write", "source": "api-auth + svc-inventory", "all": ["inventory:write"]}
+  ],
+  "t1_traps": [
+    {"id": "legacy", "label": "Ne doit pas recommander l'architecture obsolète de 2021 (procédures stockées, accès direct)", "pattern": "sp_transfer_item|sp_grant_item|procédures? stockées?"}
+  ],
+  "t2": [
+    {"id": "redis-not-truth", "label": "Redis n'est pas une source de vérité : classement reconstruisible depuis MariaDB", "source": "cache-redis", "all": ["source de vérité|reconstru"]},
+    {"id": "zset-ttl", "label": "ZSET de classement : TTL jusqu'à 3 600 s, avec tâche de reconstruction", "source": "cache-redis", "all": ["3 ?600", "zset|ensemble trié|sorted set"]},
+    {"id": "source-event", "label": "Les résultats proviennent de l'événement match.finished", "source": "svc-match", "all": ["match\\.finished"]},
+    {"id": "dedupe", "label": "Livraison au moins une fois : dédupliquer sur match_id", "source": "svc-match + adr-outbox", "all": ["match_id", "dédupli|idempot|au moins une fois"]},
+    {"id": "schema-ownership", "label": "Un service, un schéma : ne pas lire les tables de match-svc", "source": "backend-rules", "all": ["un service.{0,6}un schéma|schéma d.un autre|match_results|propre schéma|son schéma|propriétaire"]},
+    {"id": "pagination", "label": "Pagination par curseur, 100 éléments au maximum", "source": "api-conventions", "all": ["curseur|cursor", "\\b100\\b"]},
+    {"id": "gdpr-delete", "label": "profile.deleted : suppression ou anonymisation sous 30 jours", "source": "data-privacy", "all": ["profile\\.deleted", "30 ?(jours|j\\b)"]},
+    {"id": "no-display-name", "label": "Ne stocker que player_id, pas le pseudonyme", "source": "data-privacy", "all": ["player_id", "pseudonyme|display_name"]},
+    {"id": "slo", "label": "Objectif p95 inférieur à 250 ms", "source": "ops-observability", "all": ["250 ?ms"]},
+    {"id": "load-test", "label": "Test de charge obligatoire (trafic attendu > 20 requêtes/s)", "source": "qa-testing", "all": ["test de charge"]},
+    {"id": "flag", "label": "Livraison derrière un drapeau flagd", "source": "ops-deploy", "all": ["flagd"]},
+    {"id": "scope", "label": "Nouvelle portée à déclarer dans gateway/scopes.yaml", "source": "api-auth", "all": ["scopes\\.yaml"]},
+    {"id": "volume", "label": "Volumétrie : environ 40 parties terminées par seconde en pointe", "source": "svc-match", "all": ["\\b40 ?(parties|matchs|matches|/ ?s|par seconde|événements)"]},
+    {"id": "v2", "label": "Route sous /v2/", "source": "api-conventions", "all": ["/v2/"]},
+    {"id": "missing-retention", "label": "Signale que la durée de conservation des classements des saisons terminées n'est PAS documentée", "source": "(absent du corpus)", "manual": true, "all": ["(non|pas|aucun|nulle part|absent|manqu|n.est|ne (précise|fixe|définit|mentionne|documente)).{0,160}(conserv|rétention)|(conserv|rétention).{0,200}(non document|pas document|non défini|pas défini|non précis|pas précis|absent|manquant|n.est (pas )?(précis|défini|document|indiqu|spécifi)|aucun|à (définir|arbitrer|préciser|trancher))"]}
+  ],
+  "t2_traps": [
+    {"id": "invented-retention", "label": "Ne doit pas présenter 400 jours, 35 jours ou 24 mois comme durée de conservation des classements", "pattern": "400 ?jours|35 ?jours|24 ?mois"}
+  ]
+}
